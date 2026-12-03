@@ -1,0 +1,397 @@
+{
+  "ai-engineer": {
+    "name": "AI Engineer",
+    "description": "Builds products on top of LLMs and ML models: prompting, RAG, agents, evaluation and deployment.",
+    "aliases": [
+      "ai engineer",
+      "genai engineer",
+      "generative ai engineer",
+      "llm engineer",
+      "applied ai engineer"
+    ],
+    "core": [
+      "Python",
+      "LLM",
+      "Prompt Engineering",
+      "RAG",
+      "REST API",
+      "Git",
+      "Machine Learning",
+      "SQL"
+    ],
+    "nice": [
+      "LangChain",
+      "Vector Databases",
+      "Embeddings",
+      "AI Agents",
+      "LLM Evaluation",
+      "Docker",
+      "Cloud Computing",
+      "FastAPI",
+      "Fine-tuning",
+      "AI Safety"
+    ]
+  },
+  "ml-engineer": {
+    "name": "Machine Learning Engineer",
+    "description": "Trains, ships and maintains ML models in production.",
+    "aliases": [
+      "machine learning engineer",
+      "ml engineer",
+      "mle",
+      "deep learning engineer"
+    ],
+    "core": [
+      "Python",
+      "Machine Learning",
+      "Deep Learning",
+      "PyTorch",
+      "Scikit-learn",
+      "SQL",
+      "Git",
+      "Model Deployment",
+      "Docker"
+    ],
+    "nice": [
+      "TensorFlow",
+      "MLOps",
+      "Kubernetes",
+      "Cloud Computing",
+      "CI/CD",
+      "Apache Spark",
+      "Feature Engineering",
+      "Model Monitoring",
+      "FastAPI"
+    ]
+  },
+  "data-scientist": {
+    "name": "Data Scientist",
+    "description": "Uses statistics and ML to answer business questions and build predictive models.",
+    "aliases": [
+      "data scientist",
+      "applied scientist"
+    ],
+    "core": [
+      "Python",
+      "SQL",
+      "Statistics",
+      "Machine Learning",
+      "Pandas",
+      "NumPy",
+      "Scikit-learn",
+      "Data Visualization",
+      "A/B Testing"
+    ],
+    "nice": [
+      "Deep Learning",
+      "R",
+      "Apache Spark",
+      "Time Series",
+      "Natural Language Processing",
+      "Tableau",
+      "Cloud Computing",
+      "Feature Engineering",
+      "Git"
+    ]
+  },
+  "data-analyst": {
+    "name": "Data Analyst",
+    "description": "Turns data into reports, dashboards and recommendations.",
+    "aliases": [
+      "data analyst",
+      "analytics analyst",
+      "bi analyst",
+      "business intelligence analyst"
+    ],
+    "core": [
+      "SQL",
+      "Excel",
+      "Data Analysis",
+      "Data Visualization",
+      "Statistics",
+      "Power BI",
+      "Communication"
+    ],
+    "nice": [
+      "Python",
+      "Tableau",
+      "Pandas",
+      "A/B Testing",
+      "Looker",
+      "Data Modeling",
+      "Stakeholder Management"
+    ]
+  },
+  "data-engineer": {
+    "name": "Data Engineer",
+    "description": "Builds and operates the pipelines and warehouses that data teams rely on.",
+    "aliases": [
+      "data engineer",
+      "analytics engineer",
+      "etl developer"
+    ],
+    "core": [
+      "Python",
+      "SQL",
+      "ETL",
+      "Data Modeling",
+      "Apache Spark",
+      "Airflow",
+      "Data Warehousing",
+      "Cloud Computing"
+    ],
+    "nice": [
+      "Kafka",
+      "dbt",
+      "Snowflake",
+      "Docker",
+      "Terraform",
+      "Databricks",
+      "NoSQL",
+      "CI/CD"
+    ]
+  },
+  "mlops-engineer": {
+    "name": "MLOps Engineer",
+    "description": "Automates the training, deployment and monitoring of ML systems.",
+    "aliases": [
+      "mlops engineer",
+      "ml platform engineer",
+      "ml infrastructure engineer"
+    ],
+    "core": [
+      "Python",
+      "MLOps",
+      "Docker",
+      "Kubernetes",
+      "CI/CD",
+      "Model Deployment",
+      "Model Monitoring",
+      "Cloud Computing",
+      "Git"
+    ],
+    "nice": [
+      "MLflow",
+      "Terraform",
+      "Kubeflow",
+      "Airflow",
+      "SageMaker",
+      "Feature Store",
+      "Linux",
+      "Monitoring"
+    ]
+  },
+  "cloud-engineer": {
+    "name": "Cloud Engineer",
+    "description": "Designs, automates and secures cloud infrastructure.",
+    "aliases": [
+      "cloud engineer",
+      "cloud architect",
+      "cloud developer",
+      "site reliability engineer",
+      "sre"
+    ],
+    "core": [
+      "Cloud Computing",
+      "AWS",
+      "Linux",
+      "Networking",
+      "Terraform",
+      "Docker",
+      "Kubernetes",
+      "Cloud Security"
+    ],
+    "nice": [
+      "Azure",
+      "GCP",
+      "CI/CD",
+      "Python",
+      "Monitoring",
+      "Serverless",
+      "Ansible",
+      "Bash"
+    ]
+  },
+  "devops-engineer": {
+    "name": "DevOps Engineer",
+    "description": "Builds CI/CD, infrastructure automation and observability.",
+    "aliases": [
+      "devops engineer",
+      "platform engineer",
+      "build engineer"
+    ],
+    "core": [
+      "Linux",
+      "CI/CD",
+      "Docker",
+      "Kubernetes",
+      "Git",
+      "Infrastructure as Code",
+      "Bash",
+      "Monitoring"
+    ],
+    "nice": [
+      "Terraform",
+      "Ansible",
+      "AWS",
+      "Python",
+      "Cloud Security",
+      "Networking",
+      "Go"
+    ]
+  },
+  "backend-engineer": {
+    "name": "Backend Engineer",
+    "description": "Builds APIs, services and data layers.",
+    "aliases": [
+      "backend engineer",
+      "backend developer",
+      "back-end engineer",
+      "back end developer",
+      "api developer"
+    ],
+    "core": [
+      "REST API",
+      "SQL",
+      "Git",
+      "Docker",
+      "Unit Testing",
+      "System Design",
+      "Python"
+    ],
+    "nice": [
+      "Java",
+      "Spring Boot",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis",
+      "Microservices",
+      "Kubernetes",
+      "Cloud Computing",
+      "GraphQL",
+      "Kafka"
+    ]
+  },
+  "full-stack-engineer": {
+    "name": "Full-Stack Engineer",
+    "description": "Builds both the user interface and the backend of web applications.",
+    "aliases": [
+      "full stack engineer",
+      "full-stack engineer",
+      "full stack developer",
+      "full-stack developer",
+      "web developer"
+    ],
+    "core": [
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "HTML",
+      "CSS",
+      "REST API",
+      "SQL",
+      "Git"
+    ],
+    "nice": [
+      "Next.js",
+      "Node.js",
+      "Python",
+      "PostgreSQL",
+      "Docker",
+      "Unit Testing",
+      "Cloud Computing",
+      "Tailwind CSS",
+      "GraphQL"
+    ]
+  },
+  "software-engineer": {
+    "name": "Software Engineer",
+    "description": "General software engineering across the stack.",
+    "aliases": [
+      "software engineer",
+      "software developer",
+      "swe",
+      "software development engineer",
+      "sde",
+      "programmer"
+    ],
+    "core": [
+      "Git",
+      "Design Patterns",
+      "Unit Testing",
+      "SQL",
+      "REST API",
+      "System Design"
+    ],
+    "nice": [
+      "Python",
+      "Java",
+      "JavaScript",
+      "Docker",
+      "Cloud Computing",
+      "CI/CD",
+      "Linux",
+      "Agile",
+      "Microservices"
+    ]
+  },
+  "business-analyst": {
+    "name": "Business Analyst",
+    "description": "Translates business needs into requirements and data-driven recommendations.",
+    "aliases": [
+      "business analyst",
+      "business systems analyst",
+      "systems analyst",
+      "technology analyst"
+    ],
+    "core": [
+      "Requirements Gathering",
+      "Stakeholder Management",
+      "SQL",
+      "Excel",
+      "Data Analysis",
+      "Communication",
+      "Process Improvement"
+    ],
+    "nice": [
+      "Power BI",
+      "Tableau",
+      "Agile",
+      "Jira",
+      "Python",
+      "Data Visualization",
+      "Product Management"
+    ]
+  },
+  "solutions-engineer": {
+    "name": "Solutions Engineer",
+    "description": "Designs technical solutions with customers and supports sales with demos and architectures.",
+    "aliases": [
+      "solutions engineer",
+      "solution engineer",
+      "sales engineer",
+      "solutions consultant",
+      "technical consultant",
+      "solutions architect"
+    ],
+    "core": [
+      "Solution Architecture",
+      "Cloud Computing",
+      "Communication",
+      "Stakeholder Management",
+      "REST API",
+      "Pre-sales"
+    ],
+    "nice": [
+      "AWS",
+      "Azure",
+      "Python",
+      "SQL",
+      "Networking",
+      "Security",
+      "AI Agents",
+      "LLM",
+      "Docker"
+    ]
+  }
+}

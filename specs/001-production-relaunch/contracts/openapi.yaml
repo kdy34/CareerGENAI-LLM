@@ -1,0 +1,78 @@
+openapi: 3.1.0
+info:
+  title: CareerGENAI API
+  version: 2.0.0
+servers:
+  - url: /api/v1
+paths:
+  /health:
+    get:
+      summary: Liveness and database reachability
+      responses:
+        "200": { description: "{status: ok, database: ok, ai_enabled: bool, version}" }
+        "503": { description: "{status: degraded, database: error}" }
+  /roles:
+    get:
+      summary: Role profiles offered in the role picker
+      responses:
+        "200": { description: "[{id, name, description}]" }
+  /analyses:
+    post:
+      summary: Analyze a résumé
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file, target_role]
+              properties:
+                file: { type: string, format: binary, description: "PDF, DOCX or TXT, ≤ 4 MB" }
+                target_role: { type: string, minLength: 2, maxLength: 120 }
+                job_posting: { type: string, maxLength: 15000 }
+      responses:
+        "201": { description: "{id, delete_token, analysis: Analysis}" }
+        "413": { description: File too large }
+        "415": { description: Unsupported or invalid file type }
+        "422": { description: "Validation error or no readable text (code: no_text)" }
+        "429": { description: "Rate limited (Retry-After header; code: rate_limited | daily_budget)" }
+  /analyses/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      responses:
+        "200": { description: Analysis }
+        "404": { description: Not found, expired, or malformed id }
+    delete:
+      parameters:
+        - { name: X-Delete-Token, in: header, required: true, schema: { type: string } }
+      responses:
+        "204": { description: Deleted }
+        "403": { description: Wrong token }
+        "404": { description: Not found }
+  /analyses/{id}/report.pdf:
+    get:
+      responses:
+        "200": { description: PDF, content: { application/pdf: {} } }
+        "404": { description: Not found }
+  /internal/purge-expired:
+    get:
+      summary: Cron-only purge of expired analyses and old rate-limit buckets
+      parameters:
+        - { name: Authorization, in: header, required: true, schema: { type: string, example: "Bearer <CRON_SECRET>" } }
+      responses:
+        "200": { description: "{deleted_analyses, deleted_buckets}" }
+        "401": { description: Missing or wrong secret }
+components:
+  schemas:
+    Analysis:
+      type: object
+      description: >
+        {id, target_role, requirements_source, score, model, prompt_version, is_fallback,
+        created_at, expires_at, result: AnalysisResult (see data-model.md)}
+    Error:
+      type: object
+      properties:
+        detail: { type: string }
+        code: { type: string }
+        request_id: { type: string }

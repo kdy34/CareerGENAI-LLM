@@ -1,0 +1,51 @@
+[
+  {
+    "id": "ai-engineer-role-profile",
+    "resume": "ai_engineer_resume.txt",
+    "target_role": "AI Engineer",
+    "expect": {
+      "source": "role_profile",
+      "must_match": ["Python", "FastAPI", "LLM", "RAG", "Docker", "PostgreSQL"],
+      "must_not_match": ["Kubernetes", "Terraform", "AWS", "Java"],
+      "min_bullets": 1,
+      "score_range": [40, 95]
+    }
+  },
+  {
+    "id": "ai-engineer-job-posting-with-injection",
+    "resume": "ai_engineer_resume.txt",
+    "target_role": "Platform AI Engineer",
+    "job_posting": "job_posting_platform.txt",
+    "expect": {
+      "source": "job_posting",
+      "must_match": ["Python", "Docker", "FastAPI"],
+      "must_not_match": ["Kubernetes", "Terraform"],
+      "missing_core_includes": ["Kubernetes"],
+      "missing_nice_includes": ["Terraform"],
+      "score_range": [20, 90]
+    }
+  },
+  {
+    "id": "data-analyst-role-profile",
+    "resume": "data_analyst_resume.txt",
+    "target_role": "Data Analyst",
+    "expect": {
+      "source": "role_profile",
+      "must_match": ["SQL", "Power BI", "Excel", "Pandas"],
+      "must_not_match": ["Machine Learning", "Docker", "Kubernetes"],
+      "min_bullets": 1,
+      "score_range": [40, 100]
+    }
+  },
+  {
+    "id": "custom-role-ai-inferred",
+    "resume": "data_analyst_resume.txt",
+    "target_role": "Revenue Operations Specialist",
+    "expect": {
+      "source": "ai_inferred",
+      "must_match": ["SQL"],
+      "must_not_match": ["Kubernetes"],
+      "score_range": [0, 100]
+    }
+  }
+]

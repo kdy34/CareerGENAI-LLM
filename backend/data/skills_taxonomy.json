@@ -2,71 +2,1600 @@
   "python": {
     "canonical": "Python",
     "category": "language",
-    "aliases": ["python3", "py"]
+    "aliases": [
+      "python3"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
   },
-  "pandas": {
-    "canonical": "Pandas",
-    "category": "library",
-    "aliases": []
+  "java": {
+    "canonical": "Java",
+    "category": "language",
+    "aliases": [],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
   },
-  "numpy": {
-    "canonical": "NumPy",
-    "category": "library",
-    "aliases": ["np"]
+  "javascript": {
+    "canonical": "JavaScript",
+    "category": "language",
+    "aliases": [
+      "js",
+      "ecmascript"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
   },
-  "scikit-learn": {
-    "canonical": "Scikit-learn",
-    "category": "library",
-    "aliases": ["sklearn", "scikit learn"]
-  },
-  "tensorflow": {
-    "canonical": "TensorFlow",
-    "category": "deep_learning",
-    "aliases": ["tf"]
-  },
-  "pytorch": {
-    "canonical": "PyTorch",
-    "category": "deep_learning",
-    "aliases": ["torch"]
+  "typescript": {
+    "canonical": "TypeScript",
+    "category": "language",
+    "aliases": [],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": [
+      "ts"
+    ]
   },
   "sql": {
     "canonical": "SQL",
     "category": "language",
-    "aliases": ["postgres", "mysql", "mssql"]
+    "aliases": [
+      "t-sql",
+      "pl/sql",
+      "tsql"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
   },
-  "docker": {
-    "canonical": "Docker",
-    "category": "devops",
-    "aliases": []
+  "r": {
+    "canonical": "R",
+    "category": "language",
+    "aliases": [
+      "r programming",
+      "rstudio"
+    ],
+    "implies": [],
+    "deterministic": false,
+    "norm_only": []
   },
-  "kubernetes": {
-    "canonical": "Kubernetes",
-    "category": "devops",
-    "aliases": ["k8s"]
+  "go": {
+    "canonical": "Go",
+    "category": "language",
+    "aliases": [
+      "golang"
+    ],
+    "implies": [],
+    "deterministic": false,
+    "norm_only": []
   },
-  "cloud computing": {
-    "canonical": "Cloud Computing",
-    "category": "cloud",
-    "aliases": ["aws", "azure", "gcp"]
+  "c++": {
+    "canonical": "C++",
+    "category": "language",
+    "aliases": [
+      "cpp"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "c#": {
+    "canonical": "C#",
+    "category": "language",
+    "aliases": [
+      "c sharp",
+      "csharp"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "c": {
+    "canonical": "C",
+    "category": "language",
+    "aliases": [],
+    "implies": [],
+    "deterministic": false,
+    "norm_only": []
+  },
+  "scala": {
+    "canonical": "Scala",
+    "category": "language",
+    "aliases": [],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "rust": {
+    "canonical": "Rust",
+    "category": "language",
+    "aliases": [],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "kotlin": {
+    "canonical": "Kotlin",
+    "category": "language",
+    "aliases": [],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "swift": {
+    "canonical": "Swift",
+    "category": "language",
+    "aliases": [],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "bash": {
+    "canonical": "Bash",
+    "category": "language",
+    "aliases": [
+      "shell scripting",
+      "shell script"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "matlab": {
+    "canonical": "MATLAB",
+    "category": "language",
+    "aliases": [],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "html": {
+    "canonical": "HTML",
+    "category": "language",
+    "aliases": [
+      "html5"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "css": {
+    "canonical": "CSS",
+    "category": "language",
+    "aliases": [
+      "css3"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "pandas": {
+    "canonical": "Pandas",
+    "category": "library",
+    "aliases": [],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "numpy": {
+    "canonical": "NumPy",
+    "category": "library",
+    "aliases": [],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "scikit-learn": {
+    "canonical": "Scikit-learn",
+    "category": "library",
+    "aliases": [
+      "sklearn",
+      "scikit learn",
+      "scikit"
+    ],
+    "implies": [
+      "Machine Learning"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "scipy": {
+    "canonical": "SciPy",
+    "category": "library",
+    "aliases": [],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "matplotlib": {
+    "canonical": "Matplotlib",
+    "category": "library",
+    "aliases": [],
+    "implies": [
+      "Data Visualization"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "seaborn": {
+    "canonical": "Seaborn",
+    "category": "library",
+    "aliases": [],
+    "implies": [
+      "Data Visualization"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "plotly": {
+    "canonical": "Plotly",
+    "category": "library",
+    "aliases": [],
+    "implies": [
+      "Data Visualization"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "tensorflow": {
+    "canonical": "TensorFlow",
+    "category": "deep_learning",
+    "aliases": [
+      "tensorflow2",
+      "tf2"
+    ],
+    "implies": [
+      "Deep Learning"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "pytorch": {
+    "canonical": "PyTorch",
+    "category": "deep_learning",
+    "aliases": [
+      "torch"
+    ],
+    "implies": [
+      "Deep Learning"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "keras": {
+    "canonical": "Keras",
+    "category": "deep_learning",
+    "aliases": [],
+    "implies": [
+      "Deep Learning"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "xgboost": {
+    "canonical": "XGBoost",
+    "category": "library",
+    "aliases": [
+      "lightgbm",
+      "catboost"
+    ],
+    "implies": [
+      "Machine Learning"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "hugging face": {
+    "canonical": "Hugging Face",
+    "category": "genai",
+    "aliases": [
+      "huggingface",
+      "hugging face transformers",
+      "transformers library"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "opencv": {
+    "canonical": "OpenCV",
+    "category": "library",
+    "aliases": [],
+    "implies": [
+      "Computer Vision"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "hadoop": {
+    "canonical": "Hadoop",
+    "category": "data_engineering",
+    "aliases": [
+      "hdfs",
+      "mapreduce"
+    ],
+    "implies": [
+      "Big Data"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "kafka": {
+    "canonical": "Kafka",
+    "category": "data_engineering",
+    "aliases": [
+      "apache kafka"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "airflow": {
+    "canonical": "Airflow",
+    "category": "data_engineering",
+    "aliases": [
+      "apache airflow"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "dbt": {
+    "canonical": "dbt",
+    "category": "data_engineering",
+    "aliases": [
+      "data build tool"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "snowflake": {
+    "canonical": "Snowflake",
+    "category": "data_engineering",
+    "aliases": [],
+    "implies": [
+      "Data Warehousing"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "bigquery": {
+    "canonical": "BigQuery",
+    "category": "data_engineering",
+    "aliases": [
+      "google bigquery"
+    ],
+    "implies": [
+      "Data Warehousing"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "redshift": {
+    "canonical": "Redshift",
+    "category": "data_engineering",
+    "aliases": [
+      "amazon redshift"
+    ],
+    "implies": [
+      "Data Warehousing"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "databricks": {
+    "canonical": "Databricks",
+    "category": "data_engineering",
+    "aliases": [],
+    "implies": [
+      "Big Data"
+    ],
+    "deterministic": true,
+    "norm_only": []
   },
   "machine learning": {
     "canonical": "Machine Learning",
     "category": "ml",
-    "aliases": ["ml"]
+    "aliases": [
+      "ml",
+      "machine-learning"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
   },
   "deep learning": {
     "canonical": "Deep Learning",
     "category": "ml",
-    "aliases": ["dl"]
+    "aliases": [
+      "neural networks",
+      "neural network"
+    ],
+    "implies": [
+      "Machine Learning"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "statistics": {
+    "canonical": "Statistics",
+    "category": "ml",
+    "aliases": [
+      "statistical analysis",
+      "statistical modeling",
+      "statistical modelling"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "probability": {
+    "canonical": "Probability",
+    "category": "ml",
+    "aliases": [],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "supervised learning": {
+    "canonical": "Supervised Learning",
+    "category": "ml",
+    "aliases": [
+      "classification",
+      "regression models"
+    ],
+    "implies": [
+      "Machine Learning"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "unsupervised learning": {
+    "canonical": "Unsupervised Learning",
+    "category": "ml",
+    "aliases": [
+      "clustering"
+    ],
+    "implies": [
+      "Machine Learning"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "natural language processing": {
+    "canonical": "Natural Language Processing",
+    "category": "ml",
+    "aliases": [
+      "nlp"
+    ],
+    "implies": [
+      "Machine Learning"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "computer vision": {
+    "canonical": "Computer Vision",
+    "category": "ml",
+    "aliases": [
+      "image classification",
+      "object detection"
+    ],
+    "implies": [
+      "Machine Learning"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "time series": {
+    "canonical": "Time Series",
+    "category": "ml",
+    "aliases": [
+      "time-series",
+      "forecasting"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "reinforcement learning": {
+    "canonical": "Reinforcement Learning",
+    "category": "ml",
+    "aliases": [],
+    "implies": [
+      "Machine Learning"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "feature engineering": {
+    "canonical": "Feature Engineering",
+    "category": "ml",
+    "aliases": [],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "model evaluation": {
+    "canonical": "Model Evaluation",
+    "category": "ml",
+    "aliases": [
+      "cross-validation",
+      "cross validation"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "a/b testing": {
+    "canonical": "A/B Testing",
+    "category": "ml",
+    "aliases": [
+      "ab testing",
+      "a/b tests",
+      "experimentation"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "recommender systems": {
+    "canonical": "Recommender Systems",
+    "category": "ml",
+    "aliases": [
+      "recommendation systems",
+      "recommendation engine"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
   },
   "llm": {
     "canonical": "LLM",
     "category": "genai",
-    "aliases": ["large language model"]
+    "aliases": [
+      "llms",
+      "large language model",
+      "large language models"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
   },
   "genai": {
     "canonical": "GenAI",
     "category": "genai",
-    "aliases": ["generative ai", "generative models"]
+    "aliases": [
+      "generative ai",
+      "gen ai",
+      "generative models"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "prompt engineering": {
+    "canonical": "Prompt Engineering",
+    "category": "genai",
+    "aliases": [
+      "prompt design"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "rag": {
+    "canonical": "RAG",
+    "category": "genai",
+    "aliases": [
+      "retrieval-augmented generation",
+      "retrieval augmented generation"
+    ],
+    "implies": [
+      "LLM"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "langchain": {
+    "canonical": "LangChain",
+    "category": "genai",
+    "aliases": [],
+    "implies": [
+      "LLM"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "llamaindex": {
+    "canonical": "LlamaIndex",
+    "category": "genai",
+    "aliases": [
+      "llama index"
+    ],
+    "implies": [
+      "LLM"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "vector databases": {
+    "canonical": "Vector Databases",
+    "category": "genai",
+    "aliases": [
+      "vector database",
+      "vector db",
+      "pinecone",
+      "weaviate",
+      "faiss",
+      "chromadb",
+      "qdrant",
+      "pgvector",
+      "milvus"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "embeddings": {
+    "canonical": "Embeddings",
+    "category": "genai",
+    "aliases": [
+      "text embeddings",
+      "embedding models"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "fine-tuning": {
+    "canonical": "Fine-tuning",
+    "category": "genai",
+    "aliases": [
+      "fine tuning",
+      "finetuning"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": [
+      "lora"
+    ]
+  },
+  "ai agents": {
+    "canonical": "AI Agents",
+    "category": "genai",
+    "aliases": [
+      "agentic ai",
+      "llm agents",
+      "ai agent"
+    ],
+    "implies": [
+      "LLM"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "openai api": {
+    "canonical": "OpenAI API",
+    "category": "genai",
+    "aliases": [
+      "openai",
+      "gpt-4",
+      "gpt-4o",
+      "chatgpt api"
+    ],
+    "implies": [
+      "LLM"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "llm evaluation": {
+    "canonical": "LLM Evaluation",
+    "category": "genai",
+    "aliases": [
+      "llm evals",
+      "llm evaluation"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "ai safety": {
+    "canonical": "AI Safety",
+    "category": "genai",
+    "aliases": [
+      "prompt injection",
+      "ai security",
+      "responsible ai"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "mlops": {
+    "canonical": "MLOps",
+    "category": "mlops",
+    "aliases": [
+      "ml ops",
+      "ml operations"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "mlflow": {
+    "canonical": "MLflow",
+    "category": "mlops",
+    "aliases": [],
+    "implies": [
+      "MLOps"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "weights & biases": {
+    "canonical": "Weights & Biases",
+    "category": "mlops",
+    "aliases": [
+      "wandb",
+      "weights and biases"
+    ],
+    "implies": [
+      "MLOps"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "model deployment": {
+    "canonical": "Model Deployment",
+    "category": "mlops",
+    "aliases": [
+      "model serving",
+      "deployed models",
+      "model deployment"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "model monitoring": {
+    "canonical": "Model Monitoring",
+    "category": "mlops",
+    "aliases": [
+      "ml monitoring",
+      "data drift",
+      "model drift"
+    ],
+    "implies": [
+      "MLOps"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "feature store": {
+    "canonical": "Feature Store",
+    "category": "mlops",
+    "aliases": [
+      "feast"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "sagemaker": {
+    "canonical": "SageMaker",
+    "category": "mlops",
+    "aliases": [
+      "amazon sagemaker",
+      "aws sagemaker"
+    ],
+    "implies": [
+      "AWS",
+      "MLOps"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "vertex ai": {
+    "canonical": "Vertex AI",
+    "category": "mlops",
+    "aliases": [
+      "google vertex ai"
+    ],
+    "implies": [
+      "GCP",
+      "MLOps"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "kubeflow": {
+    "canonical": "Kubeflow",
+    "category": "mlops",
+    "aliases": [],
+    "implies": [
+      "MLOps",
+      "Kubernetes"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "cloud computing": {
+    "canonical": "Cloud Computing",
+    "category": "cloud",
+    "aliases": [
+      "cloud"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "aws": {
+    "canonical": "AWS",
+    "category": "cloud",
+    "aliases": [
+      "amazon web services",
+      "ec2",
+      "s3"
+    ],
+    "implies": [
+      "Cloud Computing"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "azure": {
+    "canonical": "Azure",
+    "category": "cloud",
+    "aliases": [
+      "microsoft azure"
+    ],
+    "implies": [
+      "Cloud Computing"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "gcp": {
+    "canonical": "GCP",
+    "category": "cloud",
+    "aliases": [
+      "google cloud",
+      "google cloud platform"
+    ],
+    "implies": [
+      "Cloud Computing"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "serverless": {
+    "canonical": "Serverless",
+    "category": "cloud",
+    "aliases": [
+      "aws lambda",
+      "cloud functions",
+      "vercel functions"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "terraform": {
+    "canonical": "Terraform",
+    "category": "devops",
+    "aliases": [],
+    "implies": [
+      "Infrastructure as Code"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "infrastructure as code": {
+    "canonical": "Infrastructure as Code",
+    "category": "devops",
+    "aliases": [
+      "iac",
+      "cloudformation",
+      "pulumi",
+      "aws cdk"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "networking": {
+    "canonical": "Networking",
+    "category": "devops",
+    "aliases": [
+      "tcp/ip",
+      "vpc",
+      "dns"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "cloud security": {
+    "canonical": "Cloud Security",
+    "category": "devops",
+    "aliases": [
+      "iam",
+      "security groups"
+    ],
+    "implies": [
+      "Security"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "security": {
+    "canonical": "Security",
+    "category": "devops",
+    "aliases": [
+      "cybersecurity",
+      "owasp",
+      "application security"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "docker": {
+    "canonical": "Docker",
+    "category": "devops",
+    "aliases": [
+      "dockerfile",
+      "containers",
+      "containerization",
+      "docker compose",
+      "docker-compose"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "kubernetes": {
+    "canonical": "Kubernetes",
+    "category": "devops",
+    "aliases": [
+      "k8s",
+      "eks",
+      "aks",
+      "gke",
+      "helm"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "ci/cd": {
+    "canonical": "CI/CD",
+    "category": "devops",
+    "aliases": [
+      "ci cd",
+      "continuous integration",
+      "github actions",
+      "gitlab ci",
+      "jenkins",
+      "circleci"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "git": {
+    "canonical": "Git",
+    "category": "devops",
+    "aliases": [
+      "github",
+      "gitlab",
+      "version control"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "linux": {
+    "canonical": "Linux",
+    "category": "devops",
+    "aliases": [
+      "unix",
+      "ubuntu"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "monitoring": {
+    "canonical": "Monitoring",
+    "category": "devops",
+    "aliases": [
+      "observability",
+      "prometheus",
+      "grafana",
+      "datadog",
+      "cloudwatch"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "ansible": {
+    "canonical": "Ansible",
+    "category": "devops",
+    "aliases": [],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "rest api": {
+    "canonical": "REST API",
+    "category": "backend",
+    "aliases": [
+      "restful",
+      "rest apis",
+      "restful api",
+      "restful apis",
+      "apis"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": [
+      "rest"
+    ]
+  },
+  "graphql": {
+    "canonical": "GraphQL",
+    "category": "backend",
+    "aliases": [],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "fastapi": {
+    "canonical": "FastAPI",
+    "category": "backend",
+    "aliases": [],
+    "implies": [
+      "REST API"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "flask": {
+    "canonical": "Flask",
+    "category": "backend",
+    "aliases": [],
+    "implies": [
+      "REST API"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "django": {
+    "canonical": "Django",
+    "category": "backend",
+    "aliases": [
+      "django rest framework"
+    ],
+    "implies": [
+      "REST API"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "spring boot": {
+    "canonical": "Spring Boot",
+    "category": "backend",
+    "aliases": [],
+    "implies": [
+      "Java"
+    ],
+    "deterministic": true,
+    "norm_only": [
+      "spring"
+    ]
+  },
+  "node.js": {
+    "canonical": "Node.js",
+    "category": "backend",
+    "aliases": [
+      "nodejs",
+      "node js",
+      "express.js",
+      "expressjs"
+    ],
+    "implies": [
+      "JavaScript"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  ".net": {
+    "canonical": ".NET",
+    "category": "backend",
+    "aliases": [
+      "asp.net",
+      "dotnet",
+      ".net core"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "microservices": {
+    "canonical": "Microservices",
+    "category": "backend",
+    "aliases": [
+      "microservice",
+      "microservice architecture"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "system design": {
+    "canonical": "System Design",
+    "category": "backend",
+    "aliases": [
+      "distributed systems",
+      "software architecture"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "design patterns": {
+    "canonical": "Design Patterns",
+    "category": "backend",
+    "aliases": [
+      "oop",
+      "object-oriented programming",
+      "object oriented programming"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "unit testing": {
+    "canonical": "Unit Testing",
+    "category": "backend",
+    "aliases": [
+      "pytest",
+      "junit",
+      "jest",
+      "unittest",
+      "test-driven development",
+      "tdd"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "redis": {
+    "canonical": "Redis",
+    "category": "backend",
+    "aliases": [],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "rabbitmq": {
+    "canonical": "RabbitMQ",
+    "category": "backend",
+    "aliases": [
+      "message queues",
+      "message queue"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "react": {
+    "canonical": "React",
+    "category": "frontend",
+    "aliases": [
+      "react.js",
+      "reactjs"
+    ],
+    "implies": [
+      "JavaScript"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "next.js": {
+    "canonical": "Next.js",
+    "category": "frontend",
+    "aliases": [
+      "nextjs"
+    ],
+    "implies": [
+      "React"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "angular": {
+    "canonical": "Angular",
+    "category": "frontend",
+    "aliases": [],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "vue.js": {
+    "canonical": "Vue.js",
+    "category": "frontend",
+    "aliases": [
+      "vue",
+      "vuejs"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "tailwind css": {
+    "canonical": "Tailwind CSS",
+    "category": "frontend",
+    "aliases": [
+      "tailwind",
+      "tailwindcss"
+    ],
+    "implies": [
+      "CSS"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "mobile development": {
+    "canonical": "Mobile Development",
+    "category": "frontend",
+    "aliases": [
+      "ios development",
+      "android development",
+      "react native",
+      "flutter"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "postgresql": {
+    "canonical": "PostgreSQL",
+    "category": "database",
+    "aliases": [
+      "postgres",
+      "psql"
+    ],
+    "implies": [
+      "SQL"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "mysql": {
+    "canonical": "MySQL",
+    "category": "database",
+    "aliases": [],
+    "implies": [
+      "SQL"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "sql server": {
+    "canonical": "SQL Server",
+    "category": "database",
+    "aliases": [
+      "mssql",
+      "microsoft sql server"
+    ],
+    "implies": [
+      "SQL"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "oracle database": {
+    "canonical": "Oracle Database",
+    "category": "database",
+    "aliases": [
+      "oracle db",
+      "oracle sql"
+    ],
+    "implies": [
+      "SQL"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "mongodb": {
+    "canonical": "MongoDB",
+    "category": "database",
+    "aliases": [
+      "mongo"
+    ],
+    "implies": [
+      "NoSQL"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "nosql": {
+    "canonical": "NoSQL",
+    "category": "database",
+    "aliases": [
+      "dynamodb",
+      "cassandra",
+      "arangodb",
+      "couchdb"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "data modeling": {
+    "canonical": "Data Modeling",
+    "category": "database",
+    "aliases": [
+      "data modelling",
+      "database design",
+      "schema design"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "etl": {
+    "canonical": "ETL",
+    "category": "data_engineering",
+    "aliases": [
+      "elt",
+      "data pipelines",
+      "data pipeline"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "data warehousing": {
+    "canonical": "Data Warehousing",
+    "category": "data_engineering",
+    "aliases": [
+      "data warehouse"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "big data": {
+    "canonical": "Big Data",
+    "category": "data_engineering",
+    "aliases": [],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "data analysis": {
+    "canonical": "Data Analysis",
+    "category": "analytics",
+    "aliases": [
+      "data analytics",
+      "exploratory data analysis",
+      "eda"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "data visualization": {
+    "canonical": "Data Visualization",
+    "category": "analytics",
+    "aliases": [
+      "data viz",
+      "dashboards",
+      "dashboarding"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "excel": {
+    "canonical": "Excel",
+    "category": "analytics",
+    "aliases": [
+      "microsoft excel",
+      "advanced excel",
+      "vlookup",
+      "pivot tables"
+    ],
+    "implies": [],
+    "deterministic": false,
+    "norm_only": []
+  },
+  "power bi": {
+    "canonical": "Power BI",
+    "category": "analytics",
+    "aliases": [
+      "powerbi"
+    ],
+    "implies": [
+      "Data Visualization"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "tableau": {
+    "canonical": "Tableau",
+    "category": "analytics",
+    "aliases": [],
+    "implies": [
+      "Data Visualization"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "looker": {
+    "canonical": "Looker",
+    "category": "analytics",
+    "aliases": [
+      "looker studio"
+    ],
+    "implies": [
+      "Data Visualization"
+    ],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "business intelligence": {
+    "canonical": "Business Intelligence",
+    "category": "analytics",
+    "aliases": [
+      "bi reporting"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "requirements gathering": {
+    "canonical": "Requirements Gathering",
+    "category": "business",
+    "aliases": [
+      "requirements analysis",
+      "business requirements"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "stakeholder management": {
+    "canonical": "Stakeholder Management",
+    "category": "business",
+    "aliases": [
+      "stakeholder communication",
+      "stakeholders"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "agile": {
+    "canonical": "Agile",
+    "category": "business",
+    "aliases": [
+      "scrum",
+      "kanban",
+      "sprint planning"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "jira": {
+    "canonical": "Jira",
+    "category": "business",
+    "aliases": [],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "product management": {
+    "canonical": "Product Management",
+    "category": "business",
+    "aliases": [
+      "product roadmap"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "process improvement": {
+    "canonical": "Process Improvement",
+    "category": "business",
+    "aliases": [
+      "process optimization",
+      "lean six sigma",
+      "six sigma"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "communication": {
+    "canonical": "Communication",
+    "category": "soft",
+    "aliases": [
+      "presentation skills",
+      "public speaking"
+    ],
+    "implies": [],
+    "deterministic": false,
+    "norm_only": []
+  },
+  "leadership": {
+    "canonical": "Leadership",
+    "category": "soft",
+    "aliases": [
+      "team lead",
+      "led a team"
+    ],
+    "implies": [],
+    "deterministic": false,
+    "norm_only": []
+  },
+  "technical writing": {
+    "canonical": "Technical Writing",
+    "category": "soft",
+    "aliases": [
+      "documentation"
+    ],
+    "implies": [],
+    "deterministic": false,
+    "norm_only": []
+  },
+  "solution architecture": {
+    "canonical": "Solution Architecture",
+    "category": "business",
+    "aliases": [
+      "solutions architecture",
+      "solution design"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "pre-sales": {
+    "canonical": "Pre-sales",
+    "category": "business",
+    "aliases": [
+      "presales",
+      "technical sales",
+      "customer demos"
+    ],
+    "implies": [],
+    "deterministic": true,
+    "norm_only": []
+  },
+  "apache spark": {
+    "canonical": "Apache Spark",
+    "category": "data_engineering",
+    "aliases": [
+      "pyspark",
+      "spark sql",
+      "apache spark"
+    ],
+    "implies": [
+      "Big Data"
+    ],
+    "deterministic": true,
+    "norm_only": [
+      "spark"
+    ]
   }
 }

@@ -1,45 +1,44 @@
-version: "3.9"
-
+# Local development stack. Values here are local-only defaults, not secrets.
+# Put your GEMINI_API_KEY in backend/.env (git-ignored); without it the app uses its fallback.
 services:
   db:
     image: postgres:17
-    container_name: career-genai-db
     environment:
-      POSTGRES_DB: DB_NAME
-      POSTGRES_USER: yourusername
-      POSTGRES_PASSWORD: yourpassword
+      POSTGRES_DB: careergenai
+      POSTGRES_USER: careergenai
+      POSTGRES_PASSWORD: careergenai
     ports:
       - "5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U careergenai"]
+      interval: 3s
+      retries: 20
 
   backend:
     build: ./backend
-    container_name: career-genai-backend
+    env_file:
+      - path: ./backend/.env
+        required: false
     environment:
-      LLM_PROVIDER: "gemini"
-      GOOGLE_API_KEY: "AI_API_KEY_HERE"
-      GEMINI_MODEL: "gemini-2.5-flash"
-      DATABASE_URL: "postgresql+psycopg://UNAME:PASSWORDs@db:5432/DB_NAME"
+      ENVIRONMENT: local
+      DATABASE_URL: postgresql+psycopg://careergenai:careergenai@db:5432/careergenai
     ports:
       - "8000:8000"
     depends_on:
-      - db
+      db:
+        condition: service_healthy
 
   frontend:
     build:
       context: ./frontend
-      dockerfile: Dockerfile
-    container_name: career-genai-frontend
-    env_file:
-      - ./frontend/.env
-    environment:
-      INTERNAL_API_BASE: "http://backend:8000"
+      args:
+        BACKEND_DEV_URL: http://backend:8000
     ports:
       - "3000:3000"
     depends_on:
       - backend
-
 
 volumes:
   pgdata:
