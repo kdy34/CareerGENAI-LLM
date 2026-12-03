@@ -1,27 +1,44 @@
-from typing import Iterator
+"""Database engine and per-request sessions.
 
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker, declarative_base, Session
+Serverless functions must not hold a client-side pool, so the engine uses NullPool and relies on
+the provider's connection pooler (Supabase transaction pooler, port 6543). psycopg's prepared
+statements are disabled because transaction-mode poolers do not support them.
+"""
 
-from app.core.config import settings
+from __future__ import annotations
 
-# Create engine from DATABASE_URL in .env
-engine = create_engine(settings.DATABASE_URL, future=True)
+from collections.abc import Iterator
+from functools import lru_cache
+from typing import Any
 
-# Factory for DB sessions
-SessionLocal = sessionmaker(
-    autocommit=False,
-    autoflush=False,
-    bind=engine,
-)
+from sqlalchemy import Engine, create_engine
+from sqlalchemy.orm import Session, sessionmaker
+from sqlalchemy.pool import NullPool
 
-# Base class for models
-Base = declarative_base()
+from app.core.config import get_settings
 
 
-def get_db() -> Iterator[Session]:
-    db = SessionLocal()
+def build_engine(url: str) -> Engine:
+    kwargs: dict[str, Any] = {}
+    if url.startswith("postgresql"):
+        kwargs["poolclass"] = NullPool
+        kwargs["connect_args"] = {"prepare_threshold": None, "connect_timeout": 10}
+    return create_engine(url, **kwargs)
+
+
+@lru_cache
+def get_engine() -> Engine:
+    return build_engine(get_settings().database_url)
+
+
+@lru_cache
+def get_session_factory() -> sessionmaker[Session]:
+    return sessionmaker(bind=get_engine(), autoflush=False, expire_on_commit=False)
+
+
+def get_session() -> Iterator[Session]:
+    session = get_session_factory()()
     try:
-        yield db
+        yield session
     finally:
-        db.close()
+        session.close()

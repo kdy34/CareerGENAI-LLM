@@ -1,54 +1,35 @@
-
----
-
-#**.gitignore**
-
-```gitignore
 # Python
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 *.db
 *.sqlite3
 
-# Virtual environments
-.venv/
-env/
-venv/
-
-# FastAPI / Cache
-backend/.pytest_cache/
-backend/.mypy_cache/
-
 # Node / Next.js
-frontend/node_modules/
-frontend/.next/
-frontend/out/
-frontend/dist/
+node_modules/
+.next/
+out/
+*.tsbuildinfo
 
-# Logs
-*.log
-
-# Local env files
-*.env
+# Environment and secrets (never commit)
 .env
-backend/.env
-backend/.env.prod
-frontend/.env
-frontend/.env.prod
-infra/aws/*.env
+.env.*
+!.env.example
+*.pem
 
-# IDE / OS files
-.vscode/
-.idea/
+# Vercel
+.vercel/
+
+# Local artifacts
+*.log
+backend/evals/results/
 .DS_Store
-
-# Docker
-**/pgdata/
-docker-compose.override.yml
-
-# Build artifacts
-*.bak
-*.tmp
 Thumbs.db
+.idea/
+.vscode/

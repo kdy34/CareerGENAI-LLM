@@ -1,0 +1,25 @@
+Alex Morgan
+Washington, DC · alex.morgan@example.com · github.com/example
+
+EDUCATION
+M.S. in Artificial Intelligence Engineering, Example University, expected May 2027
+B.S. in Computer Science, 2024
+
+SKILLS
+Languages: Python, SQL, JavaScript, HTML/CSS
+Frameworks: FastAPI, React, Next.js, Scikit-learn, Pandas
+Tools: Git, Docker, PostgreSQL, Linux
+
+PROJECTS
+Career Mentor App — Built an LLM-powered résumé analyzer using Gemini with structured JSON output, served by a FastAPI backend and a Next.js frontend.
+Designed prompts and a retrieval-augmented generation (RAG) pipeline over course notes with a vector database (pgvector).
+Trained a churn classification model with scikit-learn and pandas; tuned it with cross-validation.
+
+EXPERIENCE
+Software Engineering Intern, Example Corp (Summer 2025)
+- Worked on data stuff for the analytics team.
+- Responsible for fixing bugs in the internal dashboard.
+- Helped with the migration of reports to PostgreSQL.
+
+Student Assistant, Example University (2024–present)
+- Did HTML updates to the department website.
