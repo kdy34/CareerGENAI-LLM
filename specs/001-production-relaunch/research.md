@@ -35,7 +35,11 @@
 - **Decision**: SQLAlchemy with `NullPool`, psycopg 3, `prepare_threshold=None` (required by Supabase's transaction pooler on port 6543).
 
 ## R9. Retention
-- **Decision**: `expires_at = created_at + 30 days`; reads filter expired rows; Vercel Cron calls `GET /api/v1/internal/purge-expired` daily with `Authorization: Bearer $CRON_SECRET`.
+- **Decision**: `expires_at = created_at + 30 days`; reads filter expired rows; a static Vercel Schedule (`path` target, GET) calls `/api/v1/internal/purge-expired` daily with `Authorization: Bearer $CRON_SECRET`, compared in constant time.
+- **Alternatives**: a private `function` schedule target is preferred by Vercel, but for a function inside a Python service it needs build-output paths that `vercel dev` cannot run yet; the purge is idempotent and harmless if triggered, so the secret-guarded path is acceptable. Revisit when service function targets are GA.
+
+## R11. Kill switch behavior
+- **Decision**: `AI_ENABLED=false` returns deterministic, clearly labelled results instead of a 503, so the product keeps working at zero AI cost.
 
 ## R10. Frontend
 - **Decision**: Next.js 16 + React 19 (current, patched), Tailwind 4, no chart library (SVG score ring + CSS bars). Light palette (white/slate with an indigo accent) to match the owner's portfolio.

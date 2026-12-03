@@ -36,7 +36,6 @@ paths:
         "415": { description: Unsupported or invalid file type }
         "422": { description: "Validation error or no readable text (code: no_text)" }
         "429": { description: "Rate limited (Retry-After header; code: rate_limited | daily_budget)" }
-        "503": { description: "AI disabled (code: ai_disabled)" }
   /analyses/{id}:
     parameters:
       - { name: id, in: path, required: true, schema: { type: string, format: uuid } }

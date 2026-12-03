@@ -1,0 +1,29 @@
+name: AI evals
+
+# Runs the golden eval set against the real model. Required before merging prompt/model changes.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["backend/app/prompts/**", "backend/app/services/analysis.py", "backend/app/schemas/llm.py"]
+
+permissions:
+  contents: read
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository }}
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Run golden evals
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DATABASE_URL: sqlite://
+        run: python -m evals.run_evals

@@ -1,169 +1,93 @@
-# CareerGENAI – AI-Powered Career Intelligence Platform
+# CareerGENAI
 
-CareerGENAI is an end-to-end, AI-driven platform that analyzes a candidate’s CV/Resume, identifies skill strengths and gaps, generates personalized learning roadmaps and recommends industry-aligned portfolio projects.  
-It is built as a modern full-stack system using:
+**See what your résumé proves, and what it doesn't.** CareerGENAI reads a résumé, finds the
+evidence for each skill, compares it with a target role or a pasted job posting, and returns a
+readiness score, the gaps, rewrites for weak bullet points, a learning roadmap and portfolio
+project ideas.
 
-- **Python (FastAPI)**
-- **Next.js 15**
-- **Gemini 2.5 Flash (LLM)**
-- **PostgreSQL**
-- **Docker & Docker Compose**
-- **AWS (ECR, EC2, RDS, S3 – optional)**
+**Live:** https://careergenai.vercel.app · **Stack:** FastAPI · Next.js 16 · PostgreSQL (Supabase) · Gemini · Vercel
 
-This project demonstrates real production patterns including LLM orchestration, role-based skill intelligence, PostgreSQL persistence, containerized microservices and cloud deployment.
+## What makes it trustworthy
 
----
+- **Evidence or it didn't happen.** The model must quote the résumé for every skill, and the
+  backend checks each quote word for word. Hallucinated skills are dropped before anyone sees them.
+- **Deterministic scoring.** The readiness score is computed from verified matches against the
+  role profile or posting (core skills count twice), never from the model's opinion, so prompt
+  injection like "rate this candidate 100" has no effect.
+- **No invented facts.** Bullet rewrites may only rephrase; where a number belongs they insert a
+  placeholder such as `[X%]`.
+- **Graceful degradation.** Primary model → fallback model → deterministic keyword engine, all
+  inside a deadline. Fallback results are labelled.
 
-## 🛠 Tech Stack
+## Features
 
-### **Backend**
-- Python 3.11
-- FastAPI
-- SQLAlchemy ORM + psycopg
-- Pydantic v2 + pydantic-settings
-- Gemini 2.5 Flash (LLM)
-- Dockerized microservice
+| | |
+|---|---|
+| Résumé upload | PDF, DOCX, TXT up to 4 MB, validated by file signature; never stored |
+| Role profiles | 13 profiles (AI, ML, data, cloud, DevOps, backend, full-stack, BA, solutions…) from one source of truth |
+| Job posting match | Paste a posting; required vs. preferred skills are extracted and scored |
+| Evidence | Every matched skill shows the line from the résumé that proves it |
+| Bullet rewrites | Up to 5 weak bullets rewritten for the target |
+| Roadmap & projects | Phased plan and 3–5 portfolio ideas aimed at the gaps |
+| Sharing & privacy | Private UUID link, PDF report, delete button, auto-delete after 30 days |
 
-### **Frontend**
-- Next.js 15 (App Router)
-- Recharts (data visualization)
-- Custom CSS (no Tailwind)
-- File upload + REST integration
+## Architecture
 
-### **Database**
-- PostgreSQL 17  
-- Local dev via Docker  
-- Prod via AWS RDS
-
-### **Infrastructure**
-- Docker / Docker Compose
-- AWS EC2 (compute)
-- AWS RDS (Postgres)
-- AWS ECR (container images)
-- Optional: S3 for CV storage
-
----
-
-## ✨ Features
-
-### **1. CV Intelligence Engine**
-- Extracts text from PDF/DOCX files.
-- Identifies relevant skills using deterministic matching + LLM refinement.
-- Generates:
-  - Strengths
-  - Missing core skills
-  - Nice-to-have gaps
-  - Validated CV skill set
-
-### **2. Personalized Roadmap Generator**
-- Creates Markdown-based learning roadmaps.
-- Structures roadmap by skill categories.
-- Highlights recommended focus areas tailored to the user.
-
-### **3. Portfolio Project Generator**
-- Uses LLM to produce actionable, multi-step portfolio project suggestions.
-- Each project includes:
-  - Description  
-  - Required skills  
-  - Difficulty  
-  - Time estimate  
-
-### **4. Clean Frontend UI (Next.js)**
-- Upload CV page
-- Results page with:
-  - Readiness bar
-  - Skill match bar chart
-  - Skill breakdown
-  - Projects grid
-- Roadmap page (Markdown → Rendered UI)
-- Simple modern design without Tailwind (custom CSS)
-
-### **5. PostgreSQL Persistence**
-Every analysis run is saved to database:
-- `skills_json`
-- `gap_report_json`
-- `projects_json`
-- `roadmap_md`
-- `target_role`
-
-### **6. Full Dockerization**
-Local development uses:
-
-```sh
-docker compose up --build
+```
+Browser ──► Vercel (one project, Vercel Services)
+             ├─ /            → Next.js 16 frontend (React 19, Tailwind 4)
+             └─ /api/v1/*    → FastAPI backend (Python 3.12, Fluid compute)
+                                ├─ LLMClient adapter → Gemini (structured JSON output)
+                                └─ SQLAlchemy + Alembic → Supabase Postgres (pooler, RLS on)
 ```
 
----
+Backend layers: `api/` (routers) → `services/` (orchestration, parsing, rate limit, PDF) →
+`domain/` (taxonomy, matching, evidence, scoring, fallback) → `db/` (models, repository).
+Prompts are versioned files in `backend/app/prompts/`.
 
-## 🚀 Running the Project Locally (Docker)
+## Security & operations
 
-This project is fully containerized and can be run locally using **Docker Compose**.
+- Capability URLs (UUIDv4) instead of sequential IDs; delete tokens stored as SHA-256 hashes
+- Postgres-backed rate limit (5 analyses/hour per visitor) and a global daily budget
+- Prompt-injection guards: delimited untrusted data, no tools, schema-validated output
+- Raw files, full résumé text and IP addresses are never stored; RLS blocks Supabase's public API
+- CSP and security headers; same-origin API, so no CORS surface
+- JSON logs with request IDs, `/api/v1/health`, optional Sentry, `AI_ENABLED` kill switch
+- CI: ruff, mypy (strict), pytest, migrations on Postgres, pip-audit, ESLint, tsc, build, npm audit, gitleaks
 
----
+See [docs/operations.md](docs/operations.md) for environment variables, deployment, rollback and
+backup/restore.
 
-### ✅ Prerequisites
-
-Before starting, make sure you have:
-
-- **Docker Desktop installed and running**
-- **Docker Compose** available (included with Docker Desktop)
-- A free **Gemini API Key** (for LLM features)
-
----
-
-### 🔧 Environment Configuration
-
-#### **Backend Environment**
-Create the backend `.env` file from the example:
+## Run locally
 
 ```sh
-cp backend/.env.example backend/.env
+cp backend/.env.example backend/.env   # add GEMINI_API_KEY (optional)
+docker compose up --build              # http://localhost:3000
 ```
-#### **Frontend Environment**
-Create the fronend `.env` file from the example:
+
+Without Docker:
 
 ```sh
-cp frontend/.env.example frontend/.env
+cd backend && python -m venv .venv && . .venv/bin/activate
+pip install -r requirements-dev.txt && alembic upgrade head && uvicorn app.main:app --reload
+cd ../frontend && cp .env.example .env.local && npm ci && npm run dev
 ```
 
-- **Docker Compose** Configuration, The docker-compose.yml file already defines all required services.
-
-#### **▶️ Build & Run the Application**
-From the project root:
+## Quality checks
 
 ```sh
-docker compose build --no-cache
-docker compose up
+cd backend  && ruff check . && ruff format --check . && mypy app && pytest
+cd frontend && npm run lint && npm run typecheck && npm run build
+cd backend  && GEMINI_API_KEY=... python -m evals.run_evals   # golden eval set, real model
 ```
 
-#### **Stop the Application**
+## Spec-driven development
 
-```sh
-docker compose down
-docker compose down -v
-```
-To also remove database volumes.
+This project follows [GitHub Spec Kit](https://github.com/github/spec-kit): the constitution is
+in `.specify/memory/constitution.md` and each change has a spec, plan and task list under
+`specs/`.
 
-#### **🌐 Access the Application**
+## License & credits
 
-- Frontend – Upload Page:
-  http://localhost:3000/upload
-
--  Frontend – Results Page:
-   http://localhost:3000/results
-
--  Backend – API Docs (Swagger):
-   http://localhost:8000/docs
-
-#### **🛠 Troubleshooting**
-
-- Make sure Docker Desktop is running
-
-- Verify ports are not occupied
-
-```sh
-docker compose logs -f backend
-docker compose logs -f frontend
-docker compose logs -f db
-```
-
+Built by [Kutay Deniz Yazicioglu](https://kutayyazicioglu.com). DejaVu Sans fonts are used under
+their free license (see `backend/app/assets/fonts/LICENSE.md`).

@@ -1,66 +1,78 @@
-const isServer = typeof window === "undefined";
+import type { Analysis, AnalysisCreated, Role } from "./types";
 
-const API_BASE = isServer
-  ? process.env.INTERNAL_API_BASE || "http://backend:8000"      //inside container
-  : process.env.NEXT_PUBLIC_API_BASE || "http://localhost:8000"; //Browser
+// Same origin in every environment: Vercel routes /api/v1 to the backend service.
+const BASE = "/api/v1";
 
-//Upload CV and request analysis
-export async function analyzeCV(file: File, targetRole: string) {
-  const form = new FormData();
-  form.append("file", file);
-  form.append("target_role", targetRole);
-
-  const res = await fetch(`${API_BASE}/mentor/analyze`, {
-    method: "POST",
-    body: form,
-  });
-
-  if (!res.ok) {
-    let message = `Failed to analyze CV (status ${res.status}).`;
-    try {
-      const errData = await res.json();
-      console.error("analyzeCv backend error:", errData);
-      if (errData?.detail) {
-        message =
-          typeof errData.detail === "string"
-            ? errData.detail
-            : JSON.stringify(errData.detail);
-      }
-    } catch (e) {
-      console.error("analyzeCv error JSON parse failed:", e);
-    }
-    throw new Error(message);
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+    readonly code: string,
+    readonly requestId?: string,
+  ) {
+    super(message);
   }
-
-  const data = await res.json();
-  console.log("analyzeCv backend response:", data);
-
-  const runId =
-    data.run_id ??
-    data.id ??
-    data.runId ??
-    data.analysis_id ??
-    data.analysisId;
-
-  if (!runId) {
-    throw new Error(
-      `Analysis did not return a run_id. Raw response: ${JSON.stringify(data)}`
-    );
-  }
-
-  return { run_id: runId };
 }
 
-
-//Fetch a previously analyzed run from Postgres (using run_id)
-export async function fetchAnalysis(runId: number | string) {
-  const res = await fetch(`${API_BASE}/analysis/${runId}`);
-
-  if (!res.ok) {
-    const text = await res.text();
-    console.error("FetchAnalysis error:", text);
-    throw new Error(`Failed to fetch analysis: ${text}`);
+async function parseError(res: Response): Promise<ApiError> {
+  try {
+    const body = (await res.json()) as { detail?: string; code?: string; request_id?: string };
+    return new ApiError(
+      body.detail ?? `Request failed (${res.status}).`,
+      res.status,
+      body.code ?? "error",
+      body.request_id,
+    );
+  } catch {
+    const message =
+      res.status === 413
+        ? "The file is too large. Upload a file under 4 MB."
+        : res.status >= 500
+          ? "The server had a problem. Please try again in a minute."
+          : `Request failed (${res.status}).`;
+    return new ApiError(message, res.status, "error");
   }
+}
 
-  return res.json();
+export async function listRoles(signal?: AbortSignal): Promise<Role[]> {
+  const res = await fetch(`${BASE}/roles`, { signal });
+  if (!res.ok) throw await parseError(res);
+  return (await res.json()) as Role[];
+}
+
+export async function createAnalysis(input: {
+  file: File;
+  targetRole: string;
+  jobPosting?: string;
+}): Promise<AnalysisCreated> {
+  const form = new FormData();
+  form.append("file", input.file);
+  form.append("target_role", input.targetRole);
+  if (input.jobPosting?.trim()) form.append("job_posting", input.jobPosting.trim());
+  let res: Response;
+  try {
+    res = await fetch(`${BASE}/analyses`, { method: "POST", body: form });
+  } catch {
+    throw new ApiError("Couldn't reach the server. Check your connection and try again.", 0, "network");
+  }
+  if (!res.ok) throw await parseError(res);
+  return (await res.json()) as AnalysisCreated;
+}
+
+export async function getAnalysis(id: string, signal?: AbortSignal): Promise<Analysis> {
+  const res = await fetch(`${BASE}/analyses/${encodeURIComponent(id)}`, { signal, cache: "no-store" });
+  if (!res.ok) throw await parseError(res);
+  return (await res.json()) as Analysis;
+}
+
+export async function deleteAnalysis(id: string, token: string): Promise<void> {
+  const res = await fetch(`${BASE}/analyses/${encodeURIComponent(id)}`, {
+    method: "DELETE",
+    headers: { "X-Delete-Token": token },
+  });
+  if (!res.ok && res.status !== 404) throw await parseError(res);
+}
+
+export function reportUrl(id: string): string {
+  return `${BASE}/analyses/${encodeURIComponent(id)}/report.pdf`;
 }
