@@ -11,6 +11,10 @@ from pydantic import BaseModel
 class LLMError(Exception):
     """Any failure to get a valid, schema-conforming response."""
 
+    def __init__(self, message: str, *, retryable: bool = False) -> None:
+        super().__init__(message)
+        self.retryable = retryable
+
 
 @dataclass(frozen=True)
 class LLMResult[T: BaseModel]:

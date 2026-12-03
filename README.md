@@ -5,7 +5,7 @@ evidence for each skill, compares it with a target role or a pasted job posting,
 readiness score, the gaps, rewrites for weak bullet points, a learning roadmap and portfolio
 project ideas.
 
-**Live:** https://careergenai.vercel.app · **Stack:** FastAPI · Next.js 16 · PostgreSQL (Supabase) · Gemini · Vercel
+**Live:** https://careergenai-swart.vercel.app · **Stack:** FastAPI · Next.js 16 · PostgreSQL (Supabase) · Gemini · Vercel
 
 ## What makes it trustworthy
 

@@ -31,8 +31,8 @@ class Settings(BaseSettings):
     # --- LLM ---
     ai_enabled: bool = True
     gemini_api_key: SecretStr | None = None
-    gemini_model: str = "gemini-3.8-flash"
-    gemini_fallback_model: str = "gemini-3.5-flash-lite"
+    gemini_model: str = "gemini-3.5-flash-lite"
+    gemini_fallback_model: str = "gemini-3.8-flash"
     gemini_thinking_level: str | None = "low"
     llm_timeout_seconds: float = 40.0
     llm_max_output_tokens: int = 8192

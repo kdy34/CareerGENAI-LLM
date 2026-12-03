@@ -19,6 +19,7 @@ class FakeLLMClient:
 
     responses: dict[str, dict[str, Any] | Responder] = field(default_factory=dict)
     fail_models: set[str] = field(default_factory=set)
+    transient_failures: dict[str, int] = field(default_factory=dict)
     calls: list[dict[str, str]] = field(default_factory=list)
 
     def generate_json[T: BaseModel](
@@ -33,6 +34,9 @@ class FakeLLMClient:
         self.calls.append({"schema": schema.__name__, "model": model, "user": user})
         if model in self.fail_models or "*" in self.fail_models:
             raise LLMError(f"{model}: simulated failure")
+        if self.transient_failures.get(model, 0) > 0:
+            self.transient_failures[model] -= 1
+            raise LLMError(f"{model}: simulated 503", retryable=True)
         spec = self.responses.get(schema.__name__)
         if spec is None:
             raise LLMError(f"no scripted response for {schema.__name__}")
