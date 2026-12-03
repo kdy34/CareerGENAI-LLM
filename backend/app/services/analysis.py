@@ -84,10 +84,10 @@ class _Stage:
     ) -> T | None:
         if self.llm is None:
             return None
-        # Primary model gets one quick retry on transient overload (429/5xx), then the fallback.
+        # Each model gets one retry on transient overload (429/5xx); the deadline still applies.
         attempts = [
             (self.settings.gemini_model, True),
-            (self.settings.gemini_fallback_model, False),
+            (self.settings.gemini_fallback_model, True),
         ]
         for model, may_retry in attempts:
             for attempt in range(2 if may_retry else 1):
