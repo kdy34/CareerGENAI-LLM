@@ -105,8 +105,8 @@ def test_tokens_and_hashes() -> None:
 
 
 def test_prompts_are_versioned_and_render() -> None:
-    p = load_prompt("extract_v1")
-    assert p.version == "extract_v1"
+    p = load_prompt("extract_v2")
+    assert p.version == "extract_v2"
     system, user = p.render(
         requirements_instruction="R",
         target_role="AI Engineer",
@@ -166,14 +166,14 @@ def test_analysis_verifies_evidence_and_bullets() -> None:
     ]
     assert draft.requirements_source == "role_profile"
     assert not draft.is_fallback
-    assert draft.prompt_version == "extract_v1+plan_v1"
+    assert draft.prompt_version == "extract_v2+plan_v1"
     assert 0 < draft.score < 100
 
 
 def test_analysis_uses_fallback_model_then_deterministic() -> None:
     llm = FakeLLMClient(
         responses={"ExtractionOutput": default_extraction, "PlanOutput": DEFAULT_PLAN},
-        fail_models={"gemini-3.8-flash"},
+        fail_models={"gemini-3.5-flash-lite"},
     )
     draft = run_analysis(
         resume_text=RESUME,
@@ -183,7 +183,7 @@ def test_analysis_uses_fallback_model_then_deterministic() -> None:
         llm=llm,
         settings=_settings(),
     )
-    assert draft.model == "gemini-3.5-flash-lite" and not draft.is_fallback
+    assert draft.model == "gemini-3.8-flash" and not draft.is_fallback
 
     dead = FakeLLMClient(fail_models={"*"})
     draft = run_analysis(
@@ -295,7 +295,7 @@ def test_gemini_schema_keeps_fields_named_title() -> None:
 def test_primary_model_retries_once_on_transient_error() -> None:
     llm = FakeLLMClient(
         responses={"ExtractionOutput": default_extraction, "PlanOutput": DEFAULT_PLAN},
-        transient_failures={"gemini-3.8-flash": 1},
+        transient_failures={"gemini-3.5-flash-lite": 1},
     )
     sleeps: list[float] = []
     draft = run_analysis(
@@ -307,5 +307,5 @@ def test_primary_model_retries_once_on_transient_error() -> None:
         settings=_settings(),
         sleep=sleeps.append,
     )
-    assert draft.model == "gemini-3.8-flash" and not draft.is_fallback
+    assert draft.model == "gemini-3.5-flash-lite" and not draft.is_fallback
     assert sleeps == [1.5]

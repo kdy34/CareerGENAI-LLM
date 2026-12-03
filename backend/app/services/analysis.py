@@ -228,7 +228,7 @@ def run_analysis(
         )
 
     stage = _Stage(llm, settings, clock, sleep)
-    extract_prompt = load_prompt("extract_v1")
+    extract_prompt = load_prompt("extract_v2")
     plan_prompt = load_prompt("plan_v1")
 
     # Stage 1 — extraction

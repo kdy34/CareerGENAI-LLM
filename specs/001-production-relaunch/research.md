@@ -6,7 +6,7 @@
 - **Alternatives**: Vercel + Render (cold starts ~50 s on free tier); AWS App Runner + RDS (~$15–30/month). If Services Beta blocks deploy: two Vercel projects (root dirs `frontend`, `backend`) with backend URL in `BACKEND_URL` and a Next.js rewrite — no code changes in the backend.
 
 ## R2. LLM model and structured output
-- **Decision**: `google-genai` SDK, default model `gemini-3.8-flash`, fallback `gemini-3.5-flash-lite`, both configurable. JSON mode with `response_json_schema` from pydantic models, then `model_validate`.
+- **Decision**: `google-genai` SDK, default model `gemini-3.5-flash-lite`, fallback `gemini-3.8-flash`, both configurable (swapped on 2026-12-03 after 3.8 Flash returned 503/429 in production; see specs/002). JSON mode with `response_json_schema` from pydantic models, then `model_validate`.
 - **Rationale**: Google's deprecation page (checked 2026-12-03) recommends 3.8 Flash and 3.5 Flash-Lite for new projects; 2.5 models are restricted to previous users. Native schema output replaces the regex JSON scraping.
 - **Alternatives**: LangChain (heavy dependency, unused abstraction), free-text + regex (fragile).
 

@@ -10,7 +10,7 @@
 | `IP_HASH_SALT` | yes in prod | Random 32+ chars. Rotating it resets rate-limit buckets only |
 | `CRON_SECRET` | yes in prod | Random 32+ chars. Vercel sends it to the purge schedule |
 | `TRUST_PROXY_HEADERS` | yes | `true` on Vercel (Vercel overwrites forwarding headers) |
-| `GEMINI_MODEL` / `GEMINI_FALLBACK_MODEL` | no | Defaults `gemini-3.8-flash` / `gemini-3.5-flash-lite` |
+| `GEMINI_MODEL` / `GEMINI_FALLBACK_MODEL` | no | Defaults `gemini-3.5-flash-lite` / `gemini-3.8-flash` |
 | `AI_ENABLED` | no | Kill switch. `false` → deterministic results, zero AI cost |
 | `RATE_LIMIT_PER_HOUR` / `DAILY_BUDGET` | no | Defaults 5 / 300 |
 | `RETENTION_DAYS` | no | Default 30 |
