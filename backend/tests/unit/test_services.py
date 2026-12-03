@@ -309,3 +309,11 @@ def test_primary_model_retries_once_on_transient_error() -> None:
     )
     assert draft.model == "gemini-3.5-flash-lite" and not draft.is_fallback
     assert sleeps == [1.5]
+
+
+def test_bullet_markers_are_stripped() -> None:
+    from app.services.analysis import _strip_marker
+
+    assert _strip_marker("- Worked on data stuff.") == "Worked on data stuff."
+    assert _strip_marker("• Built dashboards") == "Built dashboards"
+    assert _strip_marker("C++ services") == "C++ services"

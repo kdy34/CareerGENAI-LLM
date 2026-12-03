@@ -181,6 +181,11 @@ def _requirements(
     return [], "none"
 
 
+def _strip_marker(text: str) -> str:
+    """Drop leading list markers ("- ", "• ", "* ") so bullets render cleanly."""
+    return text.strip().lstrip("-•*·▪● \t").strip()
+
+
 def _verified_bullets(
     extraction: ExtractionOutput | None, index: EvidenceIndex
 ) -> list[BulletImprovement]:
@@ -194,8 +199,8 @@ def _verified_bullets(
             continue
         bullets.append(
             BulletImprovement(
-                original=clip(item.original, 300),
-                improved=clip(item.improved, 300),
+                original=clip(_strip_marker(item.original), 300),
+                improved=clip(_strip_marker(item.improved), 300),
                 reason=clip(item.reason, 200),
             )
         )
