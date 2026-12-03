@@ -1,6 +1,7 @@
 name: AI evals
 
 # Runs the golden eval set against the real model. Required before merging prompt/model changes.
+# Needs the GEMINI_API_KEY repository secret; without it the job reports a notice and skips.
 on:
   workflow_dispatch:
   pull_request:
@@ -13,17 +14,24 @@ jobs:
   evals:
     runs-on: ubuntu-latest
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository }}
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      DATABASE_URL: sqlite://
     defaults:
       run:
         working-directory: backend
     steps:
       - uses: actions/checkout@v4
+      - name: Skip when no API key is configured
+        if: ${{ env.GEMINI_API_KEY == '' }}
+        working-directory: .
+        run: echo "::notice::GEMINI_API_KEY secret is not set, so evals were skipped."
       - uses: actions/setup-python@v5
+        if: ${{ env.GEMINI_API_KEY != '' }}
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt
+      - if: ${{ env.GEMINI_API_KEY != '' }}
+        run: pip install -r requirements.txt
       - name: Run golden evals
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          DATABASE_URL: sqlite://
+        if: ${{ env.GEMINI_API_KEY != '' }}
         run: python -m evals.run_evals
