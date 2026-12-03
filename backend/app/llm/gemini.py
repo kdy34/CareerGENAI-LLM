@@ -70,7 +70,9 @@ class GeminiClient:
                 model=model, contents=user, config=config
             )
         except genai_errors.APIError as exc:
-            raise LLMError(f"{model}: API error {exc.code}") from exc
+            # Provider messages describe the request/schema problem, never the user's text.
+            detail = " ".join(str(exc.message or exc.status or "").split())[:300]
+            raise LLMError(f"{model}: API error {exc.code}: {detail}") from exc
         except Exception as exc:  # network errors, timeouts
             raise LLMError(f"{model}: {type(exc).__name__}") from exc
 
