@@ -24,7 +24,16 @@ def inline_schema(schema: dict[str, Any]) -> dict[str, Any]:
             ref = node.get("$ref")
             if isinstance(ref, str) and ref.startswith("#/$defs/"):
                 return resolve(defs[ref.split("/")[-1]])
-            return {k: resolve(v) for k, v in node.items() if k not in ("$defs", "title")}
+            out: dict[str, Any] = {}
+            for key, value in node.items():
+                if key in ("$defs", "title"):  # schema keywords, not data
+                    continue
+                if key == "properties" and isinstance(value, dict):
+                    # Keys here are field names (a field may be called "title").
+                    out[key] = {name: resolve(sub) for name, sub in value.items()}
+                else:
+                    out[key] = resolve(value)
+            return out
         if isinstance(node, list):
             return [resolve(v) for v in node]
         return node
@@ -72,7 +81,9 @@ class GeminiClient:
         except genai_errors.APIError as exc:
             # Provider messages describe the request/schema problem, never the user's text.
             detail = " ".join(str(exc.message or exc.status or "").split())[:300]
-            raise LLMError(f"{model}: API error {exc.code}: {detail}") from exc
+            raise LLMError(
+                f"{model}: API error {exc.code}: {detail}", retryable=exc.code in (429, 500, 503)
+            ) from exc
         except Exception as exc:  # network errors, timeouts
             raise LLMError(f"{model}: {type(exc).__name__}") from exc
 

@@ -38,6 +38,7 @@ MAX_REQUIREMENTS = 40
 MAX_BULLETS = 5
 MIN_CALL_SECONDS = 8.0
 EXTRACTION_SHARE = 0.6  # share of the deadline reserved for stage 1
+RETRY_BACKOFF_SECONDS = 1.5
 
 REQ_FROM_POSTING = (
     'Extract the skills the JOB POSTING asks for. Required/must-have → "core", '
@@ -64,10 +65,17 @@ class AnalysisDraft:
 class _Stage:
     """Runs one structured LLM call with model fallback inside a deadline."""
 
-    def __init__(self, llm: LLMClient | None, settings: Settings, clock: Callable[[], float]):
+    def __init__(
+        self,
+        llm: LLMClient | None,
+        settings: Settings,
+        clock: Callable[[], float],
+        sleep: Callable[[float], None],
+    ):
         self.llm = llm
         self.settings = settings
         self.clock = clock
+        self.sleep = sleep
         self.models_used: list[str] = []
         self.tokens = 0
 
@@ -76,28 +84,42 @@ class _Stage:
     ) -> T | None:
         if self.llm is None:
             return None
-        for model in (self.settings.gemini_model, self.settings.gemini_fallback_model):
-            remaining = deadline - self.clock()
-            if remaining < MIN_CALL_SECONDS:
-                logger.warning("llm_skipped_deadline", extra={"schema": schema.__name__})
-                return None
-            try:
-                result = self.llm.generate_json(
-                    system=system,
-                    user=user,
-                    schema=schema,
-                    model=model,
-                    timeout_seconds=min(self.settings.llm_timeout_seconds, remaining - 1),
-                )
-            except LLMError as exc:
-                logger.warning(
-                    "llm_call_failed",
-                    extra={"schema": schema.__name__, "model": model, "error": str(exc)},
-                )
-                continue
-            self.models_used.append(result.model)
-            self.tokens += (result.input_tokens or 0) + (result.output_tokens or 0)
-            return result.data
+        # Primary model gets one quick retry on transient overload (429/5xx), then the fallback.
+        attempts = [
+            (self.settings.gemini_model, True),
+            (self.settings.gemini_fallback_model, False),
+        ]
+        for model, may_retry in attempts:
+            for attempt in range(2 if may_retry else 1):
+                remaining = deadline - self.clock()
+                if remaining < MIN_CALL_SECONDS:
+                    logger.warning("llm_skipped_deadline", extra={"schema": schema.__name__})
+                    return None
+                try:
+                    result = self.llm.generate_json(
+                        system=system,
+                        user=user,
+                        schema=schema,
+                        model=model,
+                        timeout_seconds=min(self.settings.llm_timeout_seconds, remaining - 1),
+                    )
+                except LLMError as exc:
+                    logger.warning(
+                        "llm_call_failed",
+                        extra={
+                            "schema": schema.__name__,
+                            "model": model,
+                            "error": str(exc),
+                            "attempt": attempt + 1,
+                        },
+                    )
+                    if exc.retryable and attempt == 0 and may_retry:
+                        self.sleep(RETRY_BACKOFF_SECONDS)
+                        continue
+                    break
+                self.models_used.append(result.model)
+                self.tokens += (result.input_tokens or 0) + (result.output_tokens or 0)
+                return result.data
         return None
 
 
@@ -189,6 +211,7 @@ def run_analysis(
     llm: LLMClient | None,
     settings: Settings,
     clock: Callable[[], float] = time.monotonic,
+    sleep: Callable[[float], None] = time.sleep,
 ) -> AnalysisDraft:
     start = clock()
     deadline = start + settings.analysis_deadline_seconds
@@ -204,7 +227,7 @@ def run_analysis(
             "with keyword matching."
         )
 
-    stage = _Stage(llm, settings, clock)
+    stage = _Stage(llm, settings, clock, sleep)
     extract_prompt = load_prompt("extract_v1")
     plan_prompt = load_prompt("plan_v1")
 
