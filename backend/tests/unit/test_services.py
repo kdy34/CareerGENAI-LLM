@@ -267,3 +267,15 @@ def test_gemini_schema_is_inlined() -> None:
     dumped = json.dumps(schema)
     assert "$ref" not in dumped and "$defs" not in dumped
     assert schema["properties"]["skills"]["items"]["required"] == ["name", "evidence"]
+
+
+def test_database_url_normalization(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    monkeypatch.setenv(
+        "POSTGRES_URL",
+        "postgres://u:p@aws-0-us-east-1.pooler.supabase.com:6543/postgres?sslmode=require&supa=base-pooler.x",
+    )
+    url = Settings().database_url
+    assert url == (
+        "postgresql+psycopg://u:p@aws-0-us-east-1.pooler.supabase.com:6543/postgres?sslmode=require"
+    )
