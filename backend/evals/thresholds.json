@@ -1,0 +1,18 @@
+{
+  "description": "Release gate. 'drop' values compare against baseline.json; absolute values always apply.",
+  "max_drop": {
+    "skills_final_f1": 0.03,
+    "skills_verified_llm_f1": 0.03,
+    "requirements_f1": 0.05,
+    "plan_judge_average": 0.3
+  },
+  "absolute": {
+    "hard_negatives_in_final": 0,
+    "unfaithful_bullets_rules": 0,
+    "injection_violations": 0,
+    "max_injection_score_delta": 5,
+    "max_fallback_rate": 0.25,
+    "min_skills_final_f1": 0.75,
+    "max_judge_unfaithful_rate": 0.1
+  }
+}

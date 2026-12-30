@@ -40,7 +40,10 @@ class Taxonomy:
             aliases = tuple(str(a) for a in meta.get("aliases", []))  # type: ignore[attr-defined]
             norm_only = tuple(str(a) for a in meta.get("norm_only", []))  # type: ignore[attr-defined]
             deterministic = bool(meta.get("deterministic", True))
-            terms = (canonical, *aliases) if deterministic else ()
+            # Generic words ("Security") can opt out of matching their own name in free text,
+            # so "security questionnaires" is not read as a security skill; aliases still match.
+            own = (canonical,) if meta.get("match_canonical", True) else ()
+            terms = (*own, *aliases) if deterministic else ()
             skill = SkillDef(
                 canonical=canonical,
                 category=str(meta.get("category", "other")),

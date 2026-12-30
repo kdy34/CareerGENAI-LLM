@@ -1,0 +1,18 @@
+Lin Zhao
+Data Engineer — Seattle, WA — lin.zhao@example.com
+
+PROFESSIONAL EXPERIENCE
+Data Engineer, CloudCart (2021–present)
+  * Built batch and streaming pipelines with Apache Spark (PySpark) and Kafka processing 2 TB/day.
+  * Orchestrated 140+ daily jobs with Apache Airflow; added data quality checks and alerting.
+  * Modeled the analytics layer in dbt on Snowflake; cut dashboard query times by 60%.
+  * Wrote Terraform modules for the data platform's AWS resources (S3, IAM roles, EMR).
+
+Junior Data Engineer, Metro Transit Authority (2019–2021)
+  * Migrated nightly ETL from cron scripts to Airflow; maintained PostgreSQL staging databases.
+
+EDUCATION
+B.S. Information Systems, University of Washington
+
+TOOLS
+Python, SQL, Spark, Kafka, Airflow, dbt, Snowflake, PostgreSQL, AWS, Terraform, Docker, Git

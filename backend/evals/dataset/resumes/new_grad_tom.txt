@@ -1,0 +1,16 @@
+Tom Becker
+tom.becker@example.com | github.com/tbecker
+
+Education
+B.S. Computer Science, Ohio State University, May 2026
+
+Projects
+- Course project: built a command-line library management system in Java.
+- Personal website written in HTML and CSS.
+
+Experience
+Cashier, Kroger (2022–2025)
+- Handled customer transactions and trained new cashiers.
+
+Skills
+Java, Python (basic), Git

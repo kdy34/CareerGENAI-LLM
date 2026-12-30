@@ -1,0 +1,18 @@
+OMAR HADDAD
+Backend Software Engineer — Austin, TX — omar.haddad@example.com
+
+EXPERIENCE
+Backend Engineer, PayLane (2022–present)
+- Develop payment microservices in Java 17 with Spring Boot; services handle 3M requests per day.
+- Designed REST APIs and event-driven integrations with Kafka.
+- Tuned PostgreSQL queries and added Redis caching, cutting p95 latency from 420 ms to 140 ms.
+- Wrote unit and integration tests with JUnit and Testcontainers; maintain CI in GitLab CI.
+
+Software Engineer Intern, Lone Star Logistics (2021)
+- Added endpoints to a Django REST service and wrote pytest tests.
+
+EDUCATION
+B.S. Computer Science, Texas A&M University
+
+SKILLS
+Java, Spring Boot, Kafka, PostgreSQL, Redis, Docker, REST APIs, JUnit, Git, Python

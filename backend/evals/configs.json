@@ -1,0 +1,32 @@
+{
+  "default": "flash-lite/extract_v2",
+  "configs": {
+    "flash-lite/extract_v2": {
+      "description": "Production: Flash-Lite with the current extraction prompt",
+      "model": "gemini-3.5-flash-lite",
+      "fallback_model": "gemini-3.8-flash",
+      "extract_prompt": "extract_v2",
+      "plan_prompt": "plan_v1"
+    },
+    "flash-lite/extract_v1": {
+      "description": "Prompt comparison: the previous extraction prompt on the same model",
+      "model": "gemini-3.5-flash-lite",
+      "fallback_model": "gemini-3.8-flash",
+      "extract_prompt": "extract_v1",
+      "plan_prompt": "plan_v1"
+    },
+    "flash/extract_v2": {
+      "description": "Model comparison: Gemini 3.8 Flash as the primary model",
+      "model": "gemini-3.8-flash",
+      "fallback_model": "gemini-3.5-flash-lite",
+      "extract_prompt": "extract_v2",
+      "plan_prompt": "plan_v1"
+    }
+  },
+  "compare": ["flash-lite/extract_v2", "flash-lite/extract_v1", "flash/extract_v2"],
+  "judge": {
+    "model": "gemini-3.8-flash",
+    "faithfulness_prompt": "judge_faithfulness_v1",
+    "plan_prompt": "judge_plan_v1"
+  }
+}

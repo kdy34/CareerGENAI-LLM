@@ -15,6 +15,7 @@ from pydantic import BaseModel
 from app.core.config import Settings
 from app.domain.evidence import EvidenceIndex, clip
 from app.domain.fallback import fallback_projects, fallback_roadmap, fallback_summary
+from app.domain.injection import strip_injections
 from app.domain.matching import find_skill_names, find_skills
 from app.domain.roles import RoleProfile, find_role
 from app.domain.scoring import UserSkill, compute_gaps, dedupe_requirements, expand_implied
@@ -221,9 +222,18 @@ def run_analysis(
     start = clock()
     deadline = start + settings.analysis_deadline_seconds
     taxonomy = get_taxonomy()
+    warnings: list[str] = []
+    resume_text, removed = strip_injections(resume_text)
+    if job_posting:
+        job_posting, removed_posting = strip_injections(job_posting)
+        removed += removed_posting
+    if removed:
+        warnings.append(
+            f"We ignored {removed} line{'s' if removed > 1 else ''} that looked like instructions "
+            "to an AI system rather than résumé or job content."
+        )
     index = EvidenceIndex(resume_text)
     role = find_role(target_role)
-    warnings: list[str] = []
     if resume_truncated:
         warnings.append("Your résumé was long, so only the first part was analyzed.")
     if llm is None:
@@ -233,8 +243,8 @@ def run_analysis(
         )
 
     stage = _Stage(llm, settings, clock, sleep)
-    extract_prompt = load_prompt("extract_v2")
-    plan_prompt = load_prompt("plan_v1")
+    extract_prompt = load_prompt(settings.extract_prompt)
+    plan_prompt = load_prompt(settings.plan_prompt)
 
     # Stage 1 — extraction
     if job_posting:

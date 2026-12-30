@@ -1,6 +1,8 @@
 <!--
 Sync Impact Report
-- Version change: (template) → 1.0.0
+- Version change: 1.0.0 → 1.1.0 (2026-12-30): Principle VI expanded with measured metrics,
+  an LLM-as-judge rule and a CI regression gate (spec 003-llm-evaluation).
+- Previous: (template) → 1.0.0
 - Ratified from the existing codebase (FastAPI + Next.js + Postgres + Gemini) and the
   owner's standing rule: every AI application ships secure, maintainable, scalable and
   production-ready, not just "working".
@@ -104,8 +106,16 @@ testable MUST.
 
 ### VI. AI Quality & Honesty
 
-- A golden evaluation set (realistic synthetic résumés and job postings with expected properties)
-  lives in `backend/evals/` and MUST pass before any prompt or model change is merged.
+- A labeled evaluation set (realistic synthetic résumés and job postings with gold skills,
+  hard negatives and gold requirements) lives in `backend/evals/`. Every prompt or model change
+  MUST be measured on it, and the numbers reported: skill precision, recall and F1, hallucinations
+  blocked by evidence verification, requirement-extraction accuracy, bullet faithfulness, plan
+  quality, injection robustness, latency, tokens and estimated cost.
+- A committed baseline and thresholds define a regression gate: CI fails a change that drops a
+  quality metric beyond its threshold or introduces any faithfulness or injection violation.
+- LLM-as-judge scores use a different model from the one under test where possible, versioned
+  judge prompts, a written rubric, and sanity cases with known answers that the judge must pass
+  before its scores count.
 - Every skill the product claims a user has MUST carry an evidence quote that is verified to
   appear in the résumé text; unverified claims are dropped or shown as low confidence, never
   presented as fact.
@@ -141,4 +151,4 @@ MINOR: principle added or materially expanded; PATCH: wording) and states the im
 specs. Every plan includes a Constitution Check against these principles; any violation must be
 justified in Complexity Tracking with the simpler alternative that was rejected.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-03 | **Last Amended**: 2026-12-03
+**Version**: 1.1.0 | **Ratified**: 2026-12-03 | **Last Amended**: 2026-12-30

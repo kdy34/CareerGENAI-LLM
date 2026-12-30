@@ -1,0 +1,18 @@
+Jamie Collins
+Revenue Operations Analyst · Charlotte, NC · jamie.collins@example.com
+
+Experience
+Revenue Operations Analyst, Clearpath SaaS (2023–present)
+• Administer Salesforce: maintain lead routing rules, opportunity stages and validation rules.
+• Build pipeline and forecast dashboards in Salesforce and Looker for the sales leadership team.
+• Keep HubSpot and Salesforce in sync; cleaned 25,000 duplicate contact records.
+• Write SQL to reconcile bookings with finance each month.
+
+Sales Development Representative, Clearpath SaaS (2021–2023)
+• Booked meetings for account executives through outbound email and calls.
+
+Education
+B.S. Marketing, UNC Charlotte
+
+Skills
+Salesforce, HubSpot, Looker, SQL, Excel, forecasting, process improvement

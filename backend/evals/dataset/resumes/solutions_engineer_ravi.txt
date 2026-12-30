@@ -1,0 +1,17 @@
+Ravi Menon | Solutions Engineer | New York, NY | ravi.menon@example.com
+
+EXPERIENCE
+Solutions Engineer, DataBridge Inc. (2021–present)
+- Run technical discovery and customer demos for enterprise prospects; supported $4.2M in closed deals.
+- Design solution architectures on Microsoft Azure that integrate our platform with customers' data sources via REST APIs.
+- Build proof-of-concept integrations in Python and present them to technical and executive audiences.
+- Partner with account executives on RFP responses and security questionnaires.
+
+Technical Support Engineer, DataBridge Inc. (2019–2021)
+- Troubleshot customer API integrations and SQL queries; wrote knowledge-base articles.
+
+EDUCATION
+B.E. Electronics Engineering, University of Mumbai
+
+SKILLS
+Solution architecture, pre-sales, Azure, Python, SQL, REST APIs, customer presentations

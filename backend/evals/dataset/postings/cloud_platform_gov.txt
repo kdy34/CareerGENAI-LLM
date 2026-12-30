@@ -1,0 +1,16 @@
+Cloud Platform Engineer — Federal Digital Services (Washington, DC)
+
+Responsibilities
+Operate the agency's cloud platform and help teams ship securely.
+
+Minimum qualifications
+- Hands-on AWS administration
+- Infrastructure as code with Terraform
+- Linux system administration
+- Cloud security fundamentals: IAM, network segmentation, encryption
+
+Preferred qualifications
+- Kubernetes (EKS)
+- Python or Bash scripting
+- Azure
+- Security clearance eligibility

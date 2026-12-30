@@ -76,10 +76,25 @@ cd ../frontend && cp .env.example .env.local && npm ci && npm run dev
 ## Quality checks
 
 ```sh
-cd backend  && ruff check . && ruff format --check . && mypy app && pytest
+cd backend  && ruff check . && ruff format --check . && mypy app evals && pytest
 cd frontend && npm run lint && npm run typecheck && npm run build
-cd backend  && GEMINI_API_KEY=... python -m evals.run_evals   # golden eval set, real model
 ```
+
+## Evaluating the LLM
+
+Prompt and model changes are measured, not eyeballed. `backend/evals/` runs the production
+pipeline over 24 hand-labeled cases (16 synthetic résumés, 15 roles, job postings and
+prompt-injection twins) and reports skill-extraction precision/recall/F1 before and after evidence
+verification, hallucinations blocked, requirement accuracy, bullet faithfulness, plan quality
+scored by an LLM judge that must first pass known-answer checks, injection robustness, latency and
+cost per analysis. A CI gate compares every prompt change against a committed baseline.
+
+```sh
+cd backend && python -m evals.run_evals --fake                        # offline smoke run
+cd backend && GEMINI_API_KEY=... python -m evals.run_evals --compare  # prompts × models table
+```
+
+Details: [docs/evaluation.md](docs/evaluation.md).
 
 ## Spec-driven development
 

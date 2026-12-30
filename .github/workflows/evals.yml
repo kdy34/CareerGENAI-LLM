@@ -1,22 +1,75 @@
 name: AI evals
 
-# Runs the golden eval set against the real model. Required before merging prompt/model changes.
-# Needs the GEMINI_API_KEY repository secret; without it the job reports a notice and skips.
+# Measures the LLM pipeline on the labeled eval set (backend/evals). See docs/evaluation.md.
+# - smoke: always runs, offline, with a scripted model. Proves the harness works; no secret needed.
+# - live:  runs against Gemini with the GEMINI_API_KEY repository secret. On pull requests that
+#          touch prompts, the pipeline or the evals it gates the change against evals/baseline.json.
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "gate = production config vs baseline · compare = every config side by side"
+        type: choice
+        options: [gate, compare]
+        default: gate
+      cases:
+        description: "Comma-separated case ids (empty = all)"
+        required: false
+        default: ""
+      write_baseline:
+        description: "Save this run as the new baseline (download baseline.json from the artifact)"
+        type: boolean
+        default: false
   pull_request:
-    paths: ["backend/app/prompts/**", "backend/app/services/analysis.py", "backend/app/schemas/llm.py"]
+    paths:
+      - "backend/app/prompts/**"
+      - "backend/app/services/analysis.py"
+      - "backend/app/schemas/llm.py"
+      - "backend/app/domain/**"
+      - "backend/data/**"
+      - "backend/evals/**"
+      - ".github/workflows/evals.yml"
 
 permissions:
   contents: read
 
+concurrency:
+  group: evals-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  evals:
+  smoke:
+    name: Harness smoke test (offline)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DATABASE_URL: sqlite://
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - run: pip install -r requirements.txt
+      - name: Run the harness with the scripted model
+        run: python -m evals.run_evals --fake --gate --out /tmp/evals-smoke
+
+  live:
+    name: Live evals (Gemini)
+    needs: smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository }}
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       DATABASE_URL: sqlite://
+      MODE: ${{ inputs.mode || 'gate' }}
+      CASES: ${{ inputs.cases || '' }}
+      WRITE_BASELINE: ${{ inputs.write_baseline || false }}
     defaults:
       run:
         working-directory: backend
@@ -25,13 +78,30 @@ jobs:
       - name: Skip when no API key is configured
         if: ${{ env.GEMINI_API_KEY == '' }}
         working-directory: .
-        run: echo "::notice::GEMINI_API_KEY secret is not set, so evals were skipped."
+        run: echo "::notice::GEMINI_API_KEY secret is not set, so live evals were skipped."
       - uses: actions/setup-python@v5
         if: ${{ env.GEMINI_API_KEY != '' }}
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
       - if: ${{ env.GEMINI_API_KEY != '' }}
         run: pip install -r requirements.txt
-      - name: Run golden evals
+      - name: Run live evals
         if: ${{ env.GEMINI_API_KEY != '' }}
-        run: python -m evals.run_evals
+        run: |
+          args=()
+          if [ "$MODE" = "compare" ]; then args+=(--compare); else args+=(--gate); fi
+          if [ -n "$CASES" ]; then args+=(--cases "$CASES"); fi
+          if [ "$WRITE_BASELINE" = "true" ]; then args+=(--write-baseline); fi
+          python -m evals.run_evals "${args[@]}"
+      - name: Upload reports
+        if: ${{ always() && env.GEMINI_API_KEY != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report-${{ github.run_id }}
+          path: |
+            backend/evals/results/
+            backend/evals/baseline.json
+          if-no-files-found: ignore
+          retention-days: 90

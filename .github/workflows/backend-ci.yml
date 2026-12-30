@@ -39,7 +39,7 @@ jobs:
       - name: Format
         run: ruff format --check .
       - name: Types
-        run: mypy app
+        run: mypy app evals
       - name: Tests
         run: pytest
       - name: Migrations apply cleanly on Postgres

@@ -1,0 +1,18 @@
+DENIZ ARSLAN
+Business Analyst · Washington, DC · deniz.arslan@example.com
+
+PROFESSIONAL EXPERIENCE
+Business Analyst, Capitol Insurance Group (2022–present)
+- Ran requirements workshops with underwriting and claims stakeholders; wrote 60+ user stories and acceptance criteria in Jira.
+- Mapped the claims intake process and proposed changes that cut handling time by 18%.
+- Built Power BI reports on claims volume using SQL queries against the data warehouse.
+- Worked in two-week Agile sprints as the bridge between business teams and developers.
+
+Operations Associate, DC Housing Partners (2020–2022)
+- Maintained Excel trackers for 400 housing applications and prepared weekly status summaries.
+
+EDUCATION
+B.S. Business Administration, George Mason University
+
+SKILLS
+Requirements gathering, stakeholder management, process mapping, SQL, Power BI, Excel, Jira, Agile/Scrum

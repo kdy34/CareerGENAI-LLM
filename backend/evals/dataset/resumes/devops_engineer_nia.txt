@@ -1,0 +1,19 @@
+Nia Thompson
+DevOps Engineer
+Denver, CO · nia.t@example.com
+
+WORK
+DevOps Engineer, Summit Software (2021–Present)
+• Built CI/CD pipelines in GitHub Actions and Jenkins for 30 services; average deploy time fell from 45 to 8 minutes.
+• Containerized legacy applications with Docker and deployed them to Kubernetes using Helm charts.
+• Automated server configuration with Ansible; maintained Prometheus and Grafana monitoring.
+• Wrote Bash and Python tooling for log rotation, backups and on-call runbooks.
+
+IT Support Specialist, Front Range College (2018–2021)
+• Supported Linux and Windows machines; scripted account provisioning.
+
+EDUCATION
+B.S. Computer Information Systems, Metropolitan State University of Denver
+
+SKILLS
+Docker · Kubernetes · Helm · Jenkins · GitHub Actions · Ansible · Prometheus · Grafana · Linux · Bash · Python · Git

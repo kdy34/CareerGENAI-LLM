@@ -1,0 +1,15 @@
+SAM OKAFOR | Cloud Engineer | Atlanta, GA | sam.okafor@example.com
+
+Experience
+Cloud Engineer — Peachtree Health (2022–present)
+- Manage a multi-account AWS environment (EC2, S3, RDS, Lambda) for 40 engineering teams.
+- Wrote reusable Terraform modules and moved 90% of infrastructure to infrastructure as code.
+- Hardened IAM policies, VPC network design and security groups after an internal audit.
+- Operate an Amazon EKS cluster running 120 services; tuned autoscaling and node groups.
+
+Systems Administrator — Georgia State University (2019–2022)
+- Administered Linux servers (Ubuntu, RHEL) and wrote Bash scripts for patching and backups.
+- Configured DNS, load balancers and VPN access for campus applications.
+
+Certifications: AWS Certified Solutions Architect – Associate
+Skills: AWS, Terraform, Kubernetes, Docker, Linux, Bash, Python, networking, IAM, CloudWatch

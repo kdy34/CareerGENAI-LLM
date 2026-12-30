@@ -1,0 +1,18 @@
+MERT KAYA
+Yazılım Geliştirici (Backend) — İstanbul / Remote — mert.kaya@example.com
+
+DENEYİM
+Backend Geliştirici, Trendyol Teknoloji Partneri (2022–günümüz)
+• Python ve Django ile sipariş yönetimi servisleri geliştirdim.
+• PostgreSQL veritabanı şemalarını tasarladım ve sorgu performansını iyileştirdim.
+• Servisleri Docker ile paketleyip GitLab CI üzerinden canlıya aldım.
+• Celery ve RabbitMQ ile arka plan işleri kurdum.
+
+Stajyer, Bahçeşehir Üniversitesi Bilgi İşlem (2021)
+• Linux sunucularında bakım ve yedekleme scriptleri yazdım.
+
+EĞİTİM
+Bilgisayar Mühendisliği, Bahçeşehir Üniversitesi, 2022
+
+YETENEKLER
+Python, Django, PostgreSQL, Docker, RabbitMQ, Linux, Git, REST API

@@ -23,7 +23,7 @@ from app.db.session import get_session
 from app.llm.fake import FakeLLMClient
 from app.main import app
 
-FIXTURES = Path(__file__).resolve().parents[1] / "evals" / "fixtures"
+FIXTURES = Path(__file__).resolve().parents[1] / "evals" / "dataset"
 
 
 def fixture_text(name: str) -> str:

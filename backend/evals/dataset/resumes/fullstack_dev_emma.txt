@@ -1,0 +1,16 @@
+Emma Larsen — Full-Stack Developer — Minneapolis, MN — emma.larsen@example.com
+
+Experience
+Full-Stack Developer, Brightside Media (2023–present)
+• Built a subscriber dashboard in React and TypeScript with Next.js; improved Lighthouse performance score from 62 to 95.
+• Developed GraphQL APIs in Node.js (Express) backed by PostgreSQL.
+• Styled components with Tailwind CSS and wrote end-to-end tests with Playwright and unit tests with Jest.
+
+Front-End Developer, Lakeside Studio (2021–2023)
+• Converted Figma designs into accessible HTML/CSS pages; maintained a Vue.js marketing site.
+
+Education
+B.A. Computer Science, University of Minnesota
+
+Skills
+JavaScript, TypeScript, React, Next.js, Node.js, GraphQL, PostgreSQL, Tailwind CSS, HTML, CSS, Jest, Git

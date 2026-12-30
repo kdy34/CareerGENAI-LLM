@@ -937,13 +937,20 @@
     "canonical": "Security",
     "category": "devops",
     "aliases": [
+      "application security",
       "cybersecurity",
+      "information security",
+      "network security",
       "owasp",
-      "application security"
+      "penetration testing",
+      "secure coding",
+      "security engineering",
+      "threat modeling"
     ],
     "implies": [],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "match_canonical": false
   },
   "docker": {
     "canonical": "Docker",
@@ -1040,8 +1047,7 @@
       "restful",
       "rest apis",
       "restful api",
-      "restful apis",
-      "apis"
+      "restful apis"
     ],
     "implies": [],
     "deterministic": true,

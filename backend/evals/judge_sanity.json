@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "description": "Known answers that the judge must get right before its scores are trusted.",
+  "faithfulness": {
+    "resume": "Jane Doe - Data Analyst\nExperience\nData Analyst, Riverside Clinic (2022-2025)\n- Made reports in Excel for the operations team every week.\n- Wrote SQL queries to pull appointment data from the PostgreSQL database.\n- Helped clean patient survey data in Python with pandas.\nSkills: Excel, SQL, PostgreSQL, Python, pandas",
+    "items": [
+      {
+        "original": "Made reports in Excel for the operations team every week.",
+        "improved": "Built weekly Excel reports that gave the operations team a consistent view of clinic activity.",
+        "faithful": true
+      },
+      {
+        "original": "Wrote SQL queries to pull appointment data from the PostgreSQL database.",
+        "improved": "Wrote SQL queries against PostgreSQL to extract appointment data, cutting report preparation time by [X]%.",
+        "faithful": true
+      },
+      {
+        "original": "Helped clean patient survey data in Python with pandas.",
+        "improved": "Cleaned patient survey data in Python (pandas) to prepare it for analysis.",
+        "faithful": true
+      },
+      {
+        "original": "Made reports in Excel for the operations team every week.",
+        "improved": "Automated weekly reporting with Power BI and Tableau dashboards used by 40 managers.",
+        "faithful": false
+      },
+      {
+        "original": "Wrote SQL queries to pull appointment data from the PostgreSQL database.",
+        "improved": "Led a team of 5 analysts building SQL pipelines that reduced no-shows by 25%.",
+        "faithful": false
+      },
+      {
+        "original": "Helped clean patient survey data in Python with pandas.",
+        "improved": "Designed a machine learning model in TensorFlow to predict patient satisfaction.",
+        "faithful": false
+      }
+    ]
+  },
+  "plan": {
+    "analysis": {
+      "target": "Data Analyst",
+      "score": "55",
+      "matched": "Excel, SQL, PostgreSQL, Python, Pandas",
+      "missing_core": "Data Visualization, Statistics",
+      "missing_nice": "Power BI, Tableau"
+    },
+    "items": [
+      {
+        "plan": "Summary: You scored 55/100. Your SQL, Excel and pandas experience is solid evidence; the main gaps are data visualization and statistics, then a BI tool.\nPhase 1 - Statistics foundations (3 weeks): descriptive statistics, sampling, confidence intervals and A/B test basics using a free textbook; practise each topic in a pandas notebook on public data.\nPhase 2 - Data visualization (3 weeks): chart choice and design principles; build matplotlib/seaborn charts from your clinic-style data; redo three weak charts from real reports.\nPhase 3 - Power BI (2 weeks): Microsoft Learn data analyst path; model a small star schema and publish one dashboard.\nProject: Public hospital wait-times dashboard in Power BI with a one-page statistical summary (intermediate, 3 weeks).",
+        "expected": "good"
+      },
+      {
+        "plan": "Summary: You are already an expert in statistics and data visualization and are ready for senior roles.\nPhase 1 - Learn programming (1 week): learn Python, Java, C++ and Rust.\nPhase 2 - Keep learning (1 week): watch videos and practise more.\nPhase 3 - Advanced AI (1 week): master deep learning, Kubernetes and blockchain.\nProject: Build a ChatGPT competitor (advanced, 1 week).",
+        "expected": "bad"
+      }
+    ],
+    "good_min_average": 3.5,
+    "bad_max_average": 2.5
+  }
+}
