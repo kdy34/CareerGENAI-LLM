@@ -56,6 +56,10 @@ def _parse(argv: list[str] | None) -> argparse.Namespace:
     return ap.parse_args(argv)
 
 
+def _one_line(text: str) -> str:
+    return text.replace("%", "%25").replace("\r", " ").replace("\n", " ")[:900]
+
+
 def main(argv: list[str] | None = None) -> int:
     args = _parse(argv)
     cfg_file = load_config_file()
@@ -190,8 +194,14 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Baseline written: {baseline_path}")
 
     statuses = [c["gate"]["status"] for c in report["configs"].values()]
+    in_actions = os.environ.get("GITHUB_ACTIONS") == "true"
     for n, c in report["configs"].items():
         print(f"Gate {n}: {c['gate']['status']}")
+        if in_actions:  # annotations show on the PR and in the checks API, not only the summary
+            for failure in c["gate"]["failures"]:
+                print(f"::error title=Eval gate failed ({n})::{_one_line(failure)}")
+            for note in c["gate"]["notes"]:
+                print(f"::notice title=Eval gate ({n})::{_one_line(note)}")
     if args.gate:
         if "fail" in statuses:
             return 1
