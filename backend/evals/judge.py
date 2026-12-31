@@ -25,7 +25,7 @@ from app.schemas.api import AnalysisResult, BulletImprovement
 
 EVALS_DIR = Path(__file__).resolve().parent
 JUDGE_PROMPTS = EVALS_DIR / "prompts"
-JUDGE_TIMEOUT_S = 60.0
+JUDGE_TIMEOUT_S = 120.0  # judge prompts are long; 60 s hit provider 504 deadlines
 RETRY_DELAYS_S = (4.0, 12.0)  # judge calls retry on 429/5xx: a judge outage is not a quality signal
 
 
