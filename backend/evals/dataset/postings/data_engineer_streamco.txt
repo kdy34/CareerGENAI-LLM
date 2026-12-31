@@ -1,0 +1,16 @@
+Senior Data Engineer — StreamCo (Remote, US)
+
+What you will do
+Build and own the pipelines that power analytics and machine learning at StreamCo.
+
+Required qualifications
+- 3+ years building data pipelines in Python and SQL
+- Production experience with Apache Spark and Apache Airflow
+- Data modeling for a cloud data warehouse (Snowflake or BigQuery)
+- Experience with AWS
+
+Nice to have
+- Kafka or another streaming platform
+- dbt
+- Terraform
+- Experience supporting machine learning teams

@@ -1,0 +1,16 @@
+Backend Engineer (Java) — Ledgerly, New York
+
+About the job
+Ledgerly is hiring a backend engineer to build our core ledger services.
+
+You must have
+- Strong Java and Spring Boot experience
+- Designing REST APIs and microservices
+- Relational databases (PostgreSQL preferred)
+- Writing automated tests (unit and integration)
+
+Bonus points
+- Kafka or other message brokers
+- Kubernetes
+- AWS
+- Go

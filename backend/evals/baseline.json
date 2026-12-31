@@ -1,0 +1,14 @@
+{
+  "generated": "2026-12-31 19:47 UTC",
+  "commit": "8319ef2",
+  "source": "AI evals run 53027629382 (live Gemini), job summary values rounded to 2 decimals. Refresh with --write-baseline.",
+  "cases": 24,
+  "configs": {
+    "flash-lite/extract_v2": {
+      "skills_final_f1": 0.97,
+      "skills_verified_llm_f1": 0.83,
+      "requirements_f1": 0.90,
+      "plan_judge_average": 4.75
+    }
+  }
+}

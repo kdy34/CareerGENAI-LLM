@@ -37,6 +37,9 @@ class Settings(BaseSettings):
     llm_timeout_seconds: float = 40.0
     llm_max_output_tokens: int = 8192
     analysis_deadline_seconds: float = 75.0
+    # Prompt versions (files in app/prompts/). Changing them is measured by backend/evals.
+    extract_prompt: str = "extract_v2"
+    plan_prompt: str = "plan_v1"
 
     # --- Limits ---
     max_upload_bytes: int = 4 * 1024 * 1024

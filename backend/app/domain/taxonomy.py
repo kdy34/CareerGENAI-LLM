@@ -19,7 +19,12 @@ class SkillDef:
     norm_only: tuple[str, ...] = ()
     implies: tuple[str, ...] = ()
     deterministic: bool = True
+    named: bool = False
+    """A named product or language (AWS, PyTorch, Excel). A claim of it must quote its name."""
     patterns: tuple[re.Pattern[str], ...] = field(default=(), compare=False)
+
+    def mentioned_in(self, text: str) -> bool:
+        return any(p.search(text) for p in self.patterns)
 
 
 def _key(name: str) -> str:
@@ -40,7 +45,10 @@ class Taxonomy:
             aliases = tuple(str(a) for a in meta.get("aliases", []))  # type: ignore[attr-defined]
             norm_only = tuple(str(a) for a in meta.get("norm_only", []))  # type: ignore[attr-defined]
             deterministic = bool(meta.get("deterministic", True))
-            terms = (canonical, *aliases) if deterministic else ()
+            # Generic words ("Security") can opt out of matching their own name in free text,
+            # so "security questionnaires" is not read as a security skill; aliases still match.
+            own = (canonical,) if meta.get("match_canonical", True) else ()
+            terms = (*own, *aliases) if deterministic else ()
             skill = SkillDef(
                 canonical=canonical,
                 category=str(meta.get("category", "other")),
@@ -48,6 +56,7 @@ class Taxonomy:
                 norm_only=norm_only,
                 implies=tuple(str(i) for i in meta.get("implies", [])),  # type: ignore[attr-defined]
                 deterministic=deterministic,
+                named=bool(meta.get("named", False)),
                 patterns=tuple(_pattern(t) for t in terms),
             )
             self._by_canonical[canonical] = skill

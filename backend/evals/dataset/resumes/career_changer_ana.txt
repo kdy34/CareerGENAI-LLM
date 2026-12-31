@@ -1,0 +1,20 @@
+ANA RODRIGUEZ
+Aspiring Data Analyst — Phoenix, AZ — ana.rodriguez@example.com
+
+Summary
+Former middle-school math teacher moving into data analysis. Completed the Google Data Analytics Certificate (2026).
+
+Projects
+- Analyzed city bike-share trips with SQL (BigQuery) and built a Tableau dashboard of seasonal usage.
+- Cleaned survey data in Google Sheets and Excel using pivot tables.
+
+Experience
+Math Teacher, Desert View Middle School (2018–2025)
+- Tracked student assessment data in Excel and presented progress reports to parents and administrators.
+- Led the school's math curriculum committee.
+
+Education
+B.A. Mathematics, Arizona State University
+
+Skills
+Excel, SQL, Tableau, BigQuery, Google Sheets, data cleaning, presentations

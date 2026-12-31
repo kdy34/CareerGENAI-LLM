@@ -1,0 +1,19 @@
+Marco Bellini — Data Scientist
+Chicago, IL | marco.bellini@example.com
+
+Experience
+Data Scientist, ShopRight (2022–2026)
+- Designed and analyzed A/B tests for checkout changes, using hypothesis testing and Bayesian methods.
+- Built customer lifetime value models in R and Python (pandas, statsmodels).
+- Created Tableau dashboards for the marketing leadership team.
+- Forecasted weekly revenue with time-series models (ARIMA, Prophet).
+
+Research Assistant, University of Illinois (2020–2022)
+- Applied statistical modeling to public health survey data; co-authored two papers.
+
+Education
+M.S. Statistics, University of Illinois Urbana-Champaign
+
+Technical skills
+R, Python, SQL, pandas, NumPy, statsmodels, Tableau, Excel, Git
+Methods: regression, A/B testing, time series forecasting, causal inference

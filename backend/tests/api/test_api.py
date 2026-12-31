@@ -11,7 +11,7 @@ from app.core.config import get_settings
 from app.db.models import Analysis, utcnow
 from tests.conftest import fixture_text, upload
 
-RESUME = fixture_text("ai_engineer_resume.txt")
+RESUME = fixture_text("resumes/ai_engineer_alex.txt")
 
 
 def test_health_and_request_id(client: TestClient) -> None:
@@ -63,7 +63,7 @@ def test_job_posting_flow(client: TestClient) -> None:
         client,
         RESUME,
         role="Platform AI Engineer",
-        posting=fixture_text("job_posting_platform.txt"),
+        posting=fixture_text("postings/platform_ai_engineer.txt"),
     )
     assert r.status_code == 201
     analysis = r.json()["analysis"]

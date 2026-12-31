@@ -1,0 +1,17 @@
+KIM   PARK          MLOPS ENGINEER
+kim.park@example.com   |   San Jose, CA
+
+EXPERIENCE ---------------------------------------------
+Senior Platform Engineer (ML) | Vector Robotics | 2022 - now
+built kubeflow pipelines for model training + evaluation;
+model serving on Kubernetes w/ autoscaling
+| feature store (Feast) | experiment tracking in Weights & Biases |
+CI/CD for models using GitHub Actions; infra in Terraform (GCP)
+monitoring: Prometheus, Grafana, model drift dashboards
+
+Software Engineer | Orbit Labs | 2019 - 2022
+python services; docker; postgres
+
+EDUCATION  B.S. Computer Engineering, San Jose State University
+
+SKILLS: Python, Kubeflow, Kubernetes, Docker, Terraform, GCP, Feast, W&B, Prometheus, Grafana, GitHub Actions, PostgreSQL

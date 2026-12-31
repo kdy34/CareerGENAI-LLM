@@ -39,7 +39,7 @@ jobs:
       - name: Format
         run: ruff format --check .
       - name: Types
-        run: mypy app
+        run: mypy app evals
       - name: Tests
         run: pytest
       - name: Migrations apply cleanly on Postgres
@@ -47,4 +47,8 @@ jobs:
           DATABASE_URL: postgresql://ci:ci@localhost:5432/careergenai
         run: alembic upgrade head && alembic downgrade base && alembic upgrade head
       - name: Dependency audit
-        run: pip-audit -r requirements.txt
+        # CVE-2026-137940 (GHSA-rr9w-vmjp-9cg9): Pillow ImageMath integer divide/modulo crash on
+        # crafted mode-I images. No fixed release exists yet. Pillow is only a transitive
+        # dependency of reportlab here; the app never opens user images or calls ImageMath.
+        # Remove this ignore as soon as a fixed Pillow is published (see docs/operations.md).
+        run: pip-audit -r requirements.txt --ignore-vuln CVE-2026-137940

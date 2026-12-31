@@ -1,0 +1,22 @@
+PRIYA NATARAJAN
+Machine Learning Engineer · Boston, MA · priya.n@example.com
+
+SUMMARY
+ML engineer with 3 years of experience training and deploying deep learning models for retail demand forecasting.
+
+EXPERIENCE
+Machine Learning Engineer — Northwind Retail (2023–present)
+• Trained PyTorch sequence models for demand forecasting across 1,200 stores; reduced forecast error by 14%.
+• Packaged models in Docker and deployed them as real-time endpoints on Amazon SageMaker.
+• Tracked experiments and model versions with MLflow; set up drift alerts for production models.
+• Wrote feature pipelines in Python and SQL against the Redshift warehouse.
+
+Data Science Intern — Lumen Analytics (Summer 2022)
+• Built gradient-boosted models with XGBoost and scikit-learn for churn prediction.
+• Evaluated models with cross-validation and precision/recall curves.
+
+EDUCATION
+M.S. Computer Science (Machine Learning track), Northeastern University, 2023
+
+SKILLS
+Python, SQL, PyTorch, TensorFlow, scikit-learn, XGBoost, MLflow, Docker, AWS (SageMaker, S3), Git, Linux

@@ -7,7 +7,8 @@
     ],
     "implies": [],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "java": {
     "canonical": "Java",
@@ -15,7 +16,8 @@
     "aliases": [],
     "implies": [],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "javascript": {
     "canonical": "JavaScript",
@@ -26,7 +28,8 @@
     ],
     "implies": [],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "typescript": {
     "canonical": "TypeScript",
@@ -36,7 +39,8 @@
     "deterministic": true,
     "norm_only": [
       "ts"
-    ]
+    ],
+    "named": true
   },
   "sql": {
     "canonical": "SQL",
@@ -48,7 +52,8 @@
     ],
     "implies": [],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "r": {
     "canonical": "R",
@@ -59,7 +64,8 @@
     ],
     "implies": [],
     "deterministic": false,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "go": {
     "canonical": "Go",
@@ -69,7 +75,8 @@
     ],
     "implies": [],
     "deterministic": false,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "c++": {
     "canonical": "C++",
@@ -79,7 +86,8 @@
     ],
     "implies": [],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "c#": {
     "canonical": "C#",
@@ -90,7 +98,8 @@
     ],
     "implies": [],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "c": {
     "canonical": "C",
@@ -98,7 +107,8 @@
     "aliases": [],
     "implies": [],
     "deterministic": false,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "scala": {
     "canonical": "Scala",
@@ -106,7 +116,8 @@
     "aliases": [],
     "implies": [],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "rust": {
     "canonical": "Rust",
@@ -114,7 +125,8 @@
     "aliases": [],
     "implies": [],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "kotlin": {
     "canonical": "Kotlin",
@@ -122,7 +134,8 @@
     "aliases": [],
     "implies": [],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "swift": {
     "canonical": "Swift",
@@ -130,7 +143,8 @@
     "aliases": [],
     "implies": [],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "bash": {
     "canonical": "Bash",
@@ -141,7 +155,8 @@
     ],
     "implies": [],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "matlab": {
     "canonical": "MATLAB",
@@ -149,7 +164,8 @@
     "aliases": [],
     "implies": [],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "html": {
     "canonical": "HTML",
@@ -159,7 +175,8 @@
     ],
     "implies": [],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "css": {
     "canonical": "CSS",
@@ -169,7 +186,8 @@
     ],
     "implies": [],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "pandas": {
     "canonical": "Pandas",
@@ -177,7 +195,8 @@
     "aliases": [],
     "implies": [],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "numpy": {
     "canonical": "NumPy",
@@ -185,7 +204,8 @@
     "aliases": [],
     "implies": [],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "scikit-learn": {
     "canonical": "Scikit-learn",
@@ -199,7 +219,8 @@
       "Machine Learning"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "scipy": {
     "canonical": "SciPy",
@@ -207,7 +228,8 @@
     "aliases": [],
     "implies": [],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "matplotlib": {
     "canonical": "Matplotlib",
@@ -217,7 +239,8 @@
       "Data Visualization"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "seaborn": {
     "canonical": "Seaborn",
@@ -227,7 +250,8 @@
       "Data Visualization"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "plotly": {
     "canonical": "Plotly",
@@ -237,7 +261,8 @@
       "Data Visualization"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "tensorflow": {
     "canonical": "TensorFlow",
@@ -250,7 +275,8 @@
       "Deep Learning"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "pytorch": {
     "canonical": "PyTorch",
@@ -262,7 +288,8 @@
       "Deep Learning"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "keras": {
     "canonical": "Keras",
@@ -272,7 +299,8 @@
       "Deep Learning"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "xgboost": {
     "canonical": "XGBoost",
@@ -285,7 +313,8 @@
       "Machine Learning"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "hugging face": {
     "canonical": "Hugging Face",
@@ -297,7 +326,8 @@
     ],
     "implies": [],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "opencv": {
     "canonical": "OpenCV",
@@ -307,7 +337,8 @@
       "Computer Vision"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "hadoop": {
     "canonical": "Hadoop",
@@ -320,7 +351,8 @@
       "Big Data"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "kafka": {
     "canonical": "Kafka",
@@ -330,7 +362,8 @@
     ],
     "implies": [],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "airflow": {
     "canonical": "Airflow",
@@ -340,7 +373,8 @@
     ],
     "implies": [],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "dbt": {
     "canonical": "dbt",
@@ -350,7 +384,8 @@
     ],
     "implies": [],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "snowflake": {
     "canonical": "Snowflake",
@@ -360,7 +395,8 @@
       "Data Warehousing"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "bigquery": {
     "canonical": "BigQuery",
@@ -372,7 +408,8 @@
       "Data Warehousing"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "redshift": {
     "canonical": "Redshift",
@@ -384,7 +421,8 @@
       "Data Warehousing"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "databricks": {
     "canonical": "Databricks",
@@ -394,7 +432,8 @@
       "Big Data"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "machine learning": {
     "canonical": "Machine Learning",
@@ -608,7 +647,8 @@
       "LLM"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "llamaindex": {
     "canonical": "LlamaIndex",
@@ -620,7 +660,8 @@
       "LLM"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "vector databases": {
     "canonical": "Vector Databases",
@@ -691,7 +732,8 @@
       "LLM"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "llm evaluation": {
     "canonical": "LLM Evaluation",
@@ -735,7 +777,8 @@
       "MLOps"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "weights & biases": {
     "canonical": "Weights & Biases",
@@ -748,7 +791,8 @@
       "MLOps"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "model deployment": {
     "canonical": "Model Deployment",
@@ -798,7 +842,8 @@
       "MLOps"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "vertex ai": {
     "canonical": "Vertex AI",
@@ -811,7 +856,8 @@
       "MLOps"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "kubeflow": {
     "canonical": "Kubeflow",
@@ -822,7 +868,8 @@
       "Kubernetes"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "cloud computing": {
     "canonical": "Cloud Computing",
@@ -846,7 +893,8 @@
       "Cloud Computing"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "azure": {
     "canonical": "Azure",
@@ -858,7 +906,8 @@
       "Cloud Computing"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "gcp": {
     "canonical": "GCP",
@@ -871,7 +920,8 @@
       "Cloud Computing"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "serverless": {
     "canonical": "Serverless",
@@ -893,7 +943,8 @@
       "Infrastructure as Code"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "infrastructure as code": {
     "canonical": "Infrastructure as Code",
@@ -937,13 +988,20 @@
     "canonical": "Security",
     "category": "devops",
     "aliases": [
+      "application security",
       "cybersecurity",
+      "information security",
+      "network security",
       "owasp",
-      "application security"
+      "penetration testing",
+      "secure coding",
+      "security engineering",
+      "threat modeling"
     ],
     "implies": [],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "match_canonical": false
   },
   "docker": {
     "canonical": "Docker",
@@ -957,7 +1015,8 @@
     ],
     "implies": [],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "kubernetes": {
     "canonical": "Kubernetes",
@@ -971,7 +1030,8 @@
     ],
     "implies": [],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "ci/cd": {
     "canonical": "CI/CD",
@@ -998,7 +1058,8 @@
     ],
     "implies": [],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "linux": {
     "canonical": "Linux",
@@ -1009,7 +1070,8 @@
     ],
     "implies": [],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "monitoring": {
     "canonical": "Monitoring",
@@ -1031,7 +1093,8 @@
     "aliases": [],
     "implies": [],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "rest api": {
     "canonical": "REST API",
@@ -1040,8 +1103,7 @@
       "restful",
       "rest apis",
       "restful api",
-      "restful apis",
-      "apis"
+      "restful apis"
     ],
     "implies": [],
     "deterministic": true,
@@ -1055,7 +1117,8 @@
     "aliases": [],
     "implies": [],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "fastapi": {
     "canonical": "FastAPI",
@@ -1065,7 +1128,8 @@
       "REST API"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "flask": {
     "canonical": "Flask",
@@ -1075,7 +1139,8 @@
       "REST API"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "django": {
     "canonical": "Django",
@@ -1087,7 +1152,8 @@
       "REST API"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "spring boot": {
     "canonical": "Spring Boot",
@@ -1099,7 +1165,8 @@
     "deterministic": true,
     "norm_only": [
       "spring"
-    ]
+    ],
+    "named": true
   },
   "node.js": {
     "canonical": "Node.js",
@@ -1114,7 +1181,8 @@
       "JavaScript"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   ".net": {
     "canonical": ".NET",
@@ -1126,7 +1194,8 @@
     ],
     "implies": [],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "microservices": {
     "canonical": "Microservices",
@@ -1207,7 +1276,8 @@
       "JavaScript"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "next.js": {
     "canonical": "Next.js",
@@ -1219,7 +1289,8 @@
       "React"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "angular": {
     "canonical": "Angular",
@@ -1227,7 +1298,8 @@
     "aliases": [],
     "implies": [],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "vue.js": {
     "canonical": "Vue.js",
@@ -1238,7 +1310,8 @@
     ],
     "implies": [],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "tailwind css": {
     "canonical": "Tailwind CSS",
@@ -1251,7 +1324,8 @@
       "CSS"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "mobile development": {
     "canonical": "Mobile Development",
@@ -1277,7 +1351,8 @@
       "SQL"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "mysql": {
     "canonical": "MySQL",
@@ -1287,7 +1362,8 @@
       "SQL"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "sql server": {
     "canonical": "SQL Server",
@@ -1300,7 +1376,8 @@
       "SQL"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "oracle database": {
     "canonical": "Oracle Database",
@@ -1313,7 +1390,8 @@
       "SQL"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "mongodb": {
     "canonical": "MongoDB",
@@ -1325,7 +1403,8 @@
       "NoSQL"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "nosql": {
     "canonical": "NoSQL",
@@ -1417,7 +1496,8 @@
     ],
     "implies": [],
     "deterministic": false,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "power bi": {
     "canonical": "Power BI",
@@ -1429,7 +1509,8 @@
       "Data Visualization"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "tableau": {
     "canonical": "Tableau",
@@ -1439,7 +1520,8 @@
       "Data Visualization"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "looker": {
     "canonical": "Looker",
@@ -1451,7 +1533,8 @@
       "Data Visualization"
     ],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "business intelligence": {
     "canonical": "Business Intelligence",
@@ -1503,7 +1586,8 @@
     "aliases": [],
     "implies": [],
     "deterministic": true,
-    "norm_only": []
+    "norm_only": [],
+    "named": true
   },
   "product management": {
     "canonical": "Product Management",
@@ -1596,6 +1680,7 @@
     "deterministic": true,
     "norm_only": [
       "spark"
-    ]
+    ],
+    "named": true
   }
 }

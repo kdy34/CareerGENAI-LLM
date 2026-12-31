@@ -82,7 +82,8 @@ class GeminiClient:
             # Provider messages describe the request/schema problem, never the user's text.
             detail = " ".join(str(exc.message or exc.status or "").split())[:300]
             raise LLMError(
-                f"{model}: API error {exc.code}: {detail}", retryable=exc.code in (429, 500, 503)
+                f"{model}: API error {exc.code}: {detail}",
+                retryable=exc.code in (429, 500, 502, 503, 504),
             ) from exc
         except Exception as exc:  # network errors, timeouts
             raise LLMError(f"{model}: {type(exc).__name__}") from exc

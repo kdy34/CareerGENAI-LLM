@@ -19,7 +19,7 @@ from app.services.parsing import extract_text
 from tests.conftest import DEFAULT_PLAN, default_extraction, fixture_text
 
 LIMITS = {"max_bytes": 4 * 1024 * 1024, "max_chars": 30_000, "min_chars": 200}
-RESUME = fixture_text("ai_engineer_resume.txt")
+RESUME = fixture_text("resumes/ai_engineer_alex.txt")
 
 
 # --- parsing -------------------------------------------------------------------------------
@@ -221,7 +221,7 @@ def test_job_posting_requirements_and_injection_resistance() -> None:
     llm = FakeLLMClient(
         responses={"ExtractionOutput": default_extraction, "PlanOutput": DEFAULT_PLAN}
     )
-    posting = fixture_text("job_posting_platform.txt")
+    posting = fixture_text("postings/platform_ai_engineer.txt")
     draft = run_analysis(
         resume_text=RESUME,
         resume_truncated=False,

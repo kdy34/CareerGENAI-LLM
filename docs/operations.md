@@ -62,3 +62,9 @@ any schema change:
   messages. `analysis_completed` lines carry duration, models, token count, fallback flag.
 - Alert on: `llm_call_failed` rate, `analysis_completed.fallback=true` rate, p95 `duration_ms` > 45 s
   (trigger to move analysis to a background queue — see plan.md Complexity Tracking).
+
+## Accepted dependency advisories
+
+| Advisory | Package | Why accepted | Remove when |
+|---|---|---|---|
+| CVE-2026-137940 / GHSA-rr9w-vmjp-9cg9 (added 2026-12-30) | Pillow 13.0.0, via reportlab | Crash in `ImageMath` divide/modulo on crafted mode-I images. The app never opens user images or calls `ImageMath`; Pillow only comes in with reportlab. No fixed release yet. | A fixed Pillow is released: bump it in `backend/requirements.txt` and drop `--ignore-vuln` from `backend-ci.yml`. |
