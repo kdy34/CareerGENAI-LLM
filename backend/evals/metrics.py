@@ -8,7 +8,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from app.domain.evidence import EvidenceIndex
-from app.domain.matching import find_skill_names, find_skills
+from app.domain.matching import claim_supported, find_skill_names, find_skills
 from app.domain.taxonomy import Taxonomy, get_taxonomy, skill_key
 from app.schemas.api import AnalysisResult
 from app.schemas.llm import ExtractionOutput
@@ -134,11 +134,12 @@ def skill_stages(
     if extraction is not None:
         claims = [s for s in extraction.skills if s.name.strip()]
         raw = score_skills([s.name for s in claims], case, canon)
-        kept = [s.name for s in claims if index.contains(s.evidence)]
+        supported = [claim_supported(s.name, s.evidence, index, taxonomy) for s in claims]
+        kept = [s.name for s, ok in zip(claims, supported, strict=True) if ok]
         verified = score_skills(kept, case, canon)
         good = canon.many(case.labels.gold) | canon.many(case.labels.acceptable)
-        for s in claims:
-            if not index.contains(s.evidence):
+        for s, ok in zip(claims, supported, strict=True):
+            if not ok:
                 dropped += 1
                 if canon(s.name) in good:
                     dropped_correct += 1

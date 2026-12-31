@@ -11,6 +11,8 @@ Safeguards (constitution VI):
 from __future__ import annotations
 
 import json
+import time
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -24,6 +26,7 @@ from app.schemas.api import AnalysisResult, BulletImprovement
 EVALS_DIR = Path(__file__).resolve().parent
 JUDGE_PROMPTS = EVALS_DIR / "prompts"
 JUDGE_TIMEOUT_S = 60.0
+RETRY_DELAYS_S = (4.0, 12.0)  # judge calls retry on 429/5xx: a judge outage is not a quality signal
 
 
 class BulletVerdict(BaseModel):
@@ -71,6 +74,25 @@ class Judge:
     model: str
     faithfulness_prompt: str = "judge_faithfulness_v1"
     plan_prompt: str = "judge_plan_v1"
+    sleep: Callable[[float], None] = time.sleep
+    last_error: str | None = None
+
+    def _ask[T: BaseModel](self, system: str, user: str, schema: type[T]) -> T | None:
+        for attempt in range(len(RETRY_DELAYS_S) + 1):
+            try:
+                return self.llm.generate_json(
+                    system=system,
+                    user=user,
+                    schema=schema,
+                    model=self.model,
+                    timeout_seconds=JUDGE_TIMEOUT_S,
+                ).data
+            except LLMError as exc:
+                self.last_error = str(exc)[:160]
+                if not exc.retryable or attempt == len(RETRY_DELAYS_S):
+                    return None
+                self.sleep(RETRY_DELAYS_S[attempt])
+        return None
 
     @property
     def versions(self) -> dict[str, str]:
@@ -91,15 +113,8 @@ class Judge:
         system, user = load_prompt(self.faithfulness_prompt, JUDGE_PROMPTS).render(
             resume_text=neutralize(resume_text), bullets=listing
         )
-        try:
-            out = self.llm.generate_json(
-                system=system,
-                user=user,
-                schema=FaithfulnessVerdicts,
-                model=self.model,
-                timeout_seconds=JUDGE_TIMEOUT_S,
-            ).data
-        except LLMError:
+        out = self._ask(system, user, FaithfulnessVerdicts)
+        if out is None:
             return None
         by_index = {v.index: v for v in out.verdicts}
         if set(by_index) != set(range(len(bullets))):
@@ -115,15 +130,8 @@ class Judge:
             missing_nice=neutralize(analysis["missing_nice"]),
             plan=neutralize(plan),
         )
-        try:
-            out = self.llm.generate_json(
-                system=system,
-                user=user,
-                schema=PlanScores,
-                model=self.model,
-                timeout_seconds=JUDGE_TIMEOUT_S,
-            ).data
-        except LLMError:
+        out = self._ask(system, user, PlanScores)
+        if out is None:
             return None
         scores = out.clamped()
         return {**scores, "average": sum(scores.values()) / 4, "rationale": out.rationale[:300]}
@@ -153,7 +161,7 @@ class Judge:
             f["resume"], [(i["original"], i["improved"]) for i in f["items"]]
         )
         if verdicts is None:
-            failures.append("faithfulness judge gave no usable answer")
+            failures.append(f"faithfulness judge gave no usable answer ({self.last_error})")
         else:
             for i, (item, v) in enumerate(zip(f["items"], verdicts, strict=True)):
                 if v.faithful != item["faithful"]:
@@ -162,7 +170,7 @@ class Judge:
         for i, item in enumerate(p["items"]):
             scored = self.plan(p["analysis"], item["plan"])
             if scored is None:
-                failures.append(f"plan item {i}: no usable answer")
+                failures.append(f"plan item {i}: no usable answer ({self.last_error})")
             elif item["expected"] == "good" and scored["average"] < p["good_min_average"]:
                 failures.append(f"plan item {i}: good plan scored {scored['average']:.2f}")
             elif item["expected"] == "bad" and scored["average"] > p["bad_max_average"]:

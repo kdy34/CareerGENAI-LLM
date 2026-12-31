@@ -248,3 +248,42 @@ def test_offline_smoke_run_writes_reports_and_passes(tmp_path: Path) -> None:
 def test_baseline_is_never_written_from_the_scripted_model(tmp_path: Path) -> None:
     args = ["--fake", "--no-judge", "--cases", "tom-new-grad", "--out", str(tmp_path)]
     assert run_evals.main([*args, "--write-baseline"]) == 2
+
+
+# ------------------------------------------------------- claims must name the tool (found live)
+
+
+def test_named_tool_claim_needs_its_name_in_the_quote() -> None:
+    from app.domain.matching import claim_supported
+
+    resume = "Platform engineer\ninfra in Terraform (GCP)\nEvaluated models with cross-validation"
+    index, taxonomy = EvidenceIndex(resume), get_taxonomy()
+    assert not claim_supported("AWS", "infra in Terraform (GCP)", index, taxonomy)
+    assert claim_supported("GCP", "infra in Terraform (GCP)", index, taxonomy)
+    assert claim_supported(
+        "Model Evaluation", "Evaluated models with cross-validation", index, taxonomy
+    )
+    assert claim_supported("Gemini", "infra in Terraform (GCP)", index, taxonomy)  # not in taxonomy
+    assert not claim_supported("GCP", "a quote that is not in the résumé", index, taxonomy)
+
+
+def test_judge_retries_provider_errors() -> None:
+    from app.llm.base import LLMError
+
+    flaky = scripted_client()
+    calls = {"n": 0}
+    real = flaky.responses["PlanScores"]
+
+    def sometimes(system: str, user: str, model: str) -> dict[str, object]:
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise LLMError("503 overloaded", retryable=True)
+        return real(system, user, model)
+
+    flaky.responses["PlanScores"] = sometimes
+    judge = Judge(flaky, "judge-model", sleep=lambda s: None)
+    scored = judge.plan(
+        {"target": "x", "score": "50", "matched": "a", "missing_core": "b", "missing_nice": "c"},
+        "Phase 1: learn b",
+    )
+    assert scored is not None and calls["n"] == 2

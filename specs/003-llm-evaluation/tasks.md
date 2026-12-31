@@ -40,3 +40,9 @@
 - [x] T019 Injection lines counted as résumé evidence → `backend/app/domain/injection.py`, applied in `run_analysis` with a user warning (+ tests for injected and look-alike legitimate lines)
 - [x] T020 Matcher false positives: remove `apis` alias of REST API; `match_canonical: false` for Security in `backend/data/skills_taxonomy.json` (+ tests)
 - [x] T021 Type-check `backend/evals` in backend CI
+
+## Converge (found by the first live run, 2026-12-30)
+- [x] T022 Real quote, wrong skill: Flash-Lite claimed AWS for a GCP-only résumé with a quote that exists ("infra in Terraform (GCP)"). Named products/languages are flagged `named: true` in `backend/data/skills_taxonomy.json`; `claim_supported` in `backend/app/domain/matching.py` requires their quote to name them (+ tests)
+- [x] T023 Judge returned no usable answers (provider errors on gemini-3.8-flash): retry 429/5xx with backoff in `backend/evals/judge.py` and show the error in the sanity result (+ test)
+- [x] T024 Label aliases for combined names the model uses ("HTML/CSS", "Agile/Scrum") in `backend/evals/dataset/cases.json`
+- [ ] T025 Re-run live evals after T022–T024, commit `backend/evals/baseline.json`, publish results in `docs/evaluation-results.md`

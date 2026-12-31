@@ -16,7 +16,7 @@ from app.core.config import Settings
 from app.domain.evidence import EvidenceIndex, clip
 from app.domain.fallback import fallback_projects, fallback_roadmap, fallback_summary
 from app.domain.injection import strip_injections
-from app.domain.matching import find_skill_names, find_skills
+from app.domain.matching import claim_supported, find_skill_names, find_skills
 from app.domain.roles import RoleProfile, find_role
 from app.domain.scoring import UserSkill, compute_gaps, dedupe_requirements, expand_implied
 from app.domain.taxonomy import Taxonomy, get_taxonomy
@@ -134,7 +134,7 @@ def _verified_skills(
             name = taxonomy.display_name(item.name)
             if not name:
                 continue
-            if index.contains(item.evidence):
+            if claim_supported(name, item.evidence, index, taxonomy):
                 skills.setdefault(name, UserSkill(name, clip(item.evidence, 160)))
             else:
                 dropped += 1

@@ -19,7 +19,12 @@ class SkillDef:
     norm_only: tuple[str, ...] = ()
     implies: tuple[str, ...] = ()
     deterministic: bool = True
+    named: bool = False
+    """A named product or language (AWS, PyTorch, Excel). A claim of it must quote its name."""
     patterns: tuple[re.Pattern[str], ...] = field(default=(), compare=False)
+
+    def mentioned_in(self, text: str) -> bool:
+        return any(p.search(text) for p in self.patterns)
 
 
 def _key(name: str) -> str:
@@ -51,6 +56,7 @@ class Taxonomy:
                 norm_only=norm_only,
                 implies=tuple(str(i) for i in meta.get("implies", [])),  # type: ignore[attr-defined]
                 deterministic=deterministic,
+                named=bool(meta.get("named", False)),
                 patterns=tuple(_pattern(t) for t in terms),
             )
             self._by_canonical[canonical] = skill

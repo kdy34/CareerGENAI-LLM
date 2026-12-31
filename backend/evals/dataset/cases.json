@@ -10,7 +10,11 @@
     "salesforce administration": "Salesforce",
     "hubspot crm": "HubSpot",
     "ms excel": "Excel",
-    "microsoft excel": "Excel"
+    "microsoft excel": "Excel",
+    "html/css": "HTML",
+    "html & css": "HTML",
+    "agile/scrum": "Agile",
+    "scrum": "Agile"
   },
   "resume_labels": {
     "ai_engineer_alex.txt": {
