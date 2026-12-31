@@ -94,7 +94,7 @@ cd backend && python -m evals.run_evals --fake                        # offline 
 cd backend && GEMINI_API_KEY=... python -m evals.run_evals --compare  # prompts × models table
 ```
 
-Details: [docs/evaluation.md](docs/evaluation.md).
+Method: [docs/evaluation.md](docs/evaluation.md) · Results: [docs/evaluation-results.md](docs/evaluation-results.md).
 
 ## Spec-driven development
 

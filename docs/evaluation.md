@@ -105,4 +105,5 @@ scripted model cannot hide:
    their own name (`match_canonical: false`); real mentions such as "application security" or
    "cybersecurity" still match.
 
-Live results against Gemini are in the latest `AI evals` workflow run.
+Live results against Gemini, and the further defects they exposed, are in
+[evaluation-results.md](evaluation-results.md).

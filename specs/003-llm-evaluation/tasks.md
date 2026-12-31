@@ -34,7 +34,7 @@
 
 ## Phase 8: Polish
 - [x] T017 Smoke run with fake model in pytest; docs in `docs/evaluation.md`; README section
-- [ ] T018 Real run in CI: comparison matrix; commit `baseline.json`; publish results report
+- [x] T018 Real run in CI: comparison matrix; commit `baseline.json`; publish results report
 
 ## Converge (found by the first offline run)
 - [x] T019 Injection lines counted as résumé evidence → `backend/app/domain/injection.py`, applied in `run_analysis` with a user warning (+ tests for injected and look-alike legitimate lines)
@@ -45,4 +45,7 @@
 - [x] T022 Real quote, wrong skill: Flash-Lite claimed AWS for a GCP-only résumé with a quote that exists ("infra in Terraform (GCP)"). Named products/languages are flagged `named: true` in `backend/data/skills_taxonomy.json`; `claim_supported` in `backend/app/domain/matching.py` requires their quote to name them (+ tests)
 - [x] T023 Judge returned no usable answers (provider errors on gemini-3.8-flash): retry 429/5xx with backoff in `backend/evals/judge.py` and show the error in the sanity result (+ test)
 - [x] T024 Label aliases for combined names the model uses ("HTML/CSS", "Agile/Scrum") in `backend/evals/dataset/cases.json`
-- [ ] T025 Re-run live evals after T022–T024, commit `backend/evals/baseline.json`, publish results in `docs/evaluation-results.md`
+- [x] T025 Re-run live evals after T022–T024, commit `backend/evals/baseline.json`, publish results in `docs/evaluation-results.md`
+- [x] T026 Retry Gemini 502/504 (`backend/app/llm/gemini.py`); 120 s judge timeout
+- [ ] T027 Repeat runs (3–5 per config) and report mean and spread; measure score stability per résumé
+- [ ] T028 Accept implied names in the named-tool rule (e.g. SQL from a PostgreSQL quote) and re-measure correct claims dropped
